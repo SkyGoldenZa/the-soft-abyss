@@ -1,0 +1,5 @@
+.DS_Store
+*.log
+.od-skills/
+.file-versions/
+*.artifact.json
