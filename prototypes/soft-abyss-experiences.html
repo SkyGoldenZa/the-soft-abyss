@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0c0c0f" />
+  <meta name="description" content="Experiences gallery — The Soft Abyss. Finished atmospheric pieces with session lengths and sensory notes." />
+  <title>Experiences · The Soft Abyss</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" />
+  <style>
+    :root {
+      --bg: #0c0c0f;
+      --surface: #141418;
+      --bg-soft: #1a1a20;
+      --fg: #e8e4df;
+      --muted: #9a9590;
+      --text-tertiary: #6b6662;
+      --border: #2a2833;
+      --border-soft: #3d3a4a;
+      --accent: #8b7aa8;
+      --gold: #c9a66b;
+      --font-display: "Literata", "Source Serif 4", Georgia, "Times New Roman", serif;
+      --font-body: Inter, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "IBM Plex Mono", SFMono-Regular, Menlo, Consolas, monospace;
+      --radius: 8px;
+      --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px;
+      --space-6: 24px; --space-7: 32px; --space-8: 40px; --space-9: 48px; --space-10: 64px;
+      --control-h: 44px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur: 420ms;
+      --max-page: 1120px;
+      --header-h: 64px;
+      --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px color-mix(in srgb, var(--accent) 75%, transparent);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; min-height: 100dvh; font-family: var(--font-body); font-size: 16px;
+      line-height: 1.6; color: var(--fg); background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 {
+      margin: 0; font-family: var(--font-display); font-weight: 600;
+      line-height: 1.15; letter-spacing: -0.02em; color: var(--fg);
+    }
+    p { margin: 0; }
+    :focus { outline: none; }
+    :focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: calc(var(--radius) - 2px); }
+
+    .atmosphere { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .atmosphere__haze {
+      position: absolute; inset: -20%;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 0%, color-mix(in srgb, var(--accent) 8%, transparent) 0%, transparent 55%),
+        radial-gradient(ellipse 45% 35% at 12% 80%, color-mix(in srgb, var(--accent) 5%, transparent) 0%, transparent 45%);
+    }
+    .atmosphere__vignette {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 90% 80% at 50% 40%, transparent 30%, color-mix(in srgb, var(--bg) 75%, transparent) 100%);
+    }
+    .site { position: relative; z-index: 1; min-height: 100dvh; display: flex; flex-direction: column; }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 40; height: var(--header-h);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    }
+    .site-header__inner {
+      width: min(100% - 2 * var(--space-5), var(--max-page));
+      margin-inline: auto; height: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+    }
+    .wordmark {
+      font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em;
+    }
+    .wordmark:hover { color: color-mix(in srgb, var(--fg) 90%, var(--accent)); }
+    .nav-quiet { display: flex; align-items: center; gap: var(--space-1); flex-wrap: wrap; }
+    .nav-quiet a {
+      font-size: 0.875rem; font-weight: 500; letter-spacing: 0.02em; color: var(--muted);
+      min-height: var(--control-h); display: inline-flex; align-items: center;
+      padding: 0 var(--space-3); border-radius: var(--radius);
+    }
+    .nav-quiet a:hover { color: var(--fg); background: color-mix(in srgb, var(--bg-soft) 80%, transparent); }
+    .nav-quiet a[aria-current="page"] {
+      color: var(--fg); background: color-mix(in srgb, var(--bg-soft) 90%, transparent);
+    }
+
+    main {
+      width: min(100% - 2 * var(--space-5), var(--max-page));
+      margin: 0 auto; padding: var(--space-10) 0 var(--space-9); flex: 1;
+    }
+    .eyebrow {
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: var(--space-4);
+    }
+    .page-title {
+      font-size: clamp(2rem, 5vw, 2.75rem); max-width: 16ch; margin-bottom: var(--space-4);
+    }
+    .lede {
+      font-size: 1.0625rem; line-height: 1.65; color: var(--muted);
+      max-width: 58ch; margin-bottom: var(--space-8);
+    }
+
+    .exp-grid {
+      display: grid; gap: var(--space-5);
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 720px) {
+      .exp-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1000px) {
+      .exp-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .exp-card {
+      display: flex; flex-direction: column;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      transition: border-color var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
+    }
+    .exp-card:hover { border-color: var(--border-soft); background: color-mix(in srgb, var(--surface) 70%, var(--bg-soft)); }
+    .exp-card:focus-within { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+    .exp-card__visual {
+      position: relative; aspect-ratio: 16 / 10; background: var(--bg);
+      border-bottom: 1px solid var(--border); overflow: hidden;
+    }
+    .exp-card__visual--tape {
+      background:
+        radial-gradient(ellipse 50% 40% at 50% 60%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
+        var(--bg);
+    }
+    .exp-card__visual--house {
+      background:
+        radial-gradient(ellipse 45% 50% at 40% 70%, color-mix(in srgb, var(--gold) 8%, transparent), transparent 65%),
+        var(--bg);
+    }
+    .exp-card__visual--letter {
+      background:
+        radial-gradient(ellipse 40% 45% at 60% 40%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%),
+        var(--bg);
+    }
+    .exp-card__mark {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0.55;
+    }
+    .exp-card__mark svg { width: 48px; height: 48px; stroke: var(--muted); fill: none; stroke-width: 1.25; }
+    .exp-card__body {
+      padding: var(--space-5) var(--space-5) var(--space-6);
+      display: flex; flex-direction: column; flex: 1; gap: var(--space-3);
+    }
+    .exp-card__meta { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+    .chip {
+      font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.04em;
+      color: var(--muted); border: 1px solid var(--border); border-radius: 999px;
+      padding: 0.25rem 0.55rem;
+    }
+    .chip--gold { color: color-mix(in srgb, var(--gold) 85%, var(--fg)); border-color: color-mix(in srgb, var(--gold) 35%, var(--border)); }
+    .exp-card__title { font-size: 1.2rem; letter-spacing: -0.015em; line-height: 1.25; }
+    .exp-card__title a { color: var(--fg); }
+    .exp-card__title a:hover { color: color-mix(in srgb, var(--fg) 88%, var(--accent)); }
+    .exp-card__desc { font-size: 0.9375rem; line-height: 1.6; color: var(--muted); flex: 1; }
+    .exp-card__sensory { font-size: 0.8125rem; line-height: 1.5; color: var(--text-tertiary); }
+    .exp-card__link {
+      font-size: 0.875rem; font-weight: 500; letter-spacing: 0.02em; color: var(--fg);
+      display: inline-flex; align-items: center; gap: 0.35rem; min-height: var(--control-h);
+    }
+    .exp-card__link:hover { color: color-mix(in srgb, var(--fg) 85%, var(--accent)); }
+    .exp-card__link span[aria-hidden] { color: var(--muted); }
+
+    .back-row {
+      margin-top: var(--space-9);
+      display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: var(--control-h); padding: 0 var(--space-5);
+      font-size: 0.9375rem; font-weight: 500; letter-spacing: 0.02em;
+      border-radius: var(--radius); border: 1px solid transparent;
+      transition: background var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+    }
+    .btn--ghost {
+      color: var(--fg); border-color: var(--border-soft);
+      background: color-mix(in srgb, var(--surface) 80%, transparent);
+    }
+    .btn--ghost:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); background: var(--bg-soft); }
+    .btn--subtle { color: var(--muted); border-color: transparent; }
+    .btn--subtle:hover { color: var(--fg); background: var(--bg-soft); }
+
+    .site-footer {
+      border-top: 1px solid var(--border); padding: var(--space-7) 0;
+      margin-top: auto;
+    }
+    .site-footer__inner {
+      width: min(100% - 2 * var(--space-5), var(--max-page));
+      margin-inline: auto;
+      display: flex; flex-wrap: wrap; gap: var(--space-5); justify-content: space-between; align-items: flex-start;
+    }
+    .site-footer__brand { font-family: var(--font-display); font-weight: 600; margin-bottom: var(--space-2); }
+    .site-footer__tag { font-size: 0.875rem; color: var(--muted); max-width: 36ch; }
+    .site-footer__nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+    .site-footer__nav a {
+      font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.02em; color: var(--muted);
+      min-height: 36px; display: inline-flex; align-items: center;
+    }
+    .site-footer__nav a:hover { color: var(--fg); }
+
+    .skip-link {
+      position: absolute; left: var(--space-4); top: var(--space-4); z-index: 100;
+      background: var(--surface); border: 1px solid var(--border); color: var(--fg);
+      padding: 0.5rem 0.75rem; border-radius: var(--radius);
+      transform: translateY(-160%); transition: transform var(--dur) var(--ease-out);
+    }
+    .skip-link:focus { transform: none; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atmosphere__haze"></div>
+    <div class="atmosphere__vignette"></div>
+  </div>
+  <div class="site">
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="wordmark" href="soft-abyss-homepage.html">The Soft Abyss</a>
+        <nav class="nav-quiet" aria-label="Primary">
+          <a href="soft-abyss-homepage.html">Homepage</a>
+          <a href="soft-abyss-experiences.html" aria-current="page">Experiences</a>
+          <a href="soft-abyss-mixer.html">Mixer</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <p class="eyebrow">Archive</p>
+      <h1 class="page-title">Experiences</h1>
+      <p class="lede">
+        Finished atmospheric pieces — no timers, no jump scares, no pressure to finish.
+        Session lengths and sensory notes sit in plain sight. Return home whenever you need quieter ground.
+      </p>
+
+      <div class="exp-grid">
+        <article class="exp-card">
+          <div class="exp-card__visual exp-card__visual--tape" aria-hidden="true">
+            <div class="exp-card__mark">
+              <svg viewBox="0 0 48 48"><rect x="8" y="14" width="32" height="20" rx="3"/><circle cx="18" cy="24" r="4"/><circle cx="30" cy="24" r="4"/><path d="M8 18h32"/></svg>
+            </div>
+          </div>
+          <div class="exp-card__body">
+            <div class="exp-card__meta">
+              <span class="chip chip--gold">~6–9 min</span>
+              <span class="chip">Audio · text</span>
+            </div>
+            <h2 class="exp-card__title"><a href="soft-abyss-tape-07.html">Tape 07 — The Quiet Frequency</a></h2>
+            <p class="exp-card__desc">A short branching found-tape. Soft choices. Something hums just under hearing.</p>
+            <p class="exp-card__sensory">Sensory: soft audio layers, low contrast visuals, gentle branches. Reduced-motion friendly.</p>
+            <a class="exp-card__link" href="soft-abyss-tape-07.html">Begin the tape <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="exp-card">
+          <div class="exp-card__visual exp-card__visual--house" aria-hidden="true">
+            <div class="exp-card__mark">
+              <svg viewBox="0 0 48 48"><path d="M8 22 L24 10 L40 22 V38 H8 Z"/><path d="M20 38 V28 H28 V38"/><path d="M16 22h16"/></svg>
+            </div>
+          </div>
+          <div class="exp-card__body">
+            <div class="exp-card__meta">
+              <span class="chip chip--gold">Exploratory</span>
+              <span class="chip">No timer</span>
+            </div>
+            <h2 class="exp-card__title"><a href="soft-abyss-house-that-remembers.html">The House That Remembers</a></h2>
+            <p class="exp-card__desc">One navigable interior. Warm practical light in a house that keeps its own counsel.</p>
+            <p class="exp-card__sensory">Sensory: clickable details, optional ambient layers, self-paced exploration.</p>
+            <a class="exp-card__link" href="soft-abyss-house-that-remembers.html">Step inside <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="exp-card">
+          <div class="exp-card__visual exp-card__visual--letter" aria-hidden="true">
+            <div class="exp-card__mark">
+              <svg viewBox="0 0 48 48"><rect x="10" y="12" width="28" height="24" rx="2"/><path d="M10 16l14 10 14-10"/></svg>
+            </div>
+          </div>
+          <div class="exp-card__body">
+            <div class="exp-card__meta">
+              <span class="chip chip--gold">Contemplative</span>
+              <span class="chip">Literary</span>
+            </div>
+            <h2 class="exp-card__title"><a href="soft-abyss-letter-from-the-edge.html">A Letter from the Edge</a></h2>
+            <p class="exp-card__desc">Layered text that reveals at your pace. A letter written from farther than maps go.</p>
+            <p class="exp-card__sensory">Sensory: reading-forward, low motion, quiet typography. Replayable without force.</p>
+            <a class="exp-card__link" href="soft-abyss-letter-from-the-edge.html">Open the letter <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+
+      <div class="back-row">
+        <a class="btn btn--ghost" href="soft-abyss-homepage.html">← Back to homepage</a>
+        <a class="btn btn--subtle" href="soft-abyss-mixer.html">Open the mixer</a>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div>
+          <p class="site-footer__brand">The Soft Abyss</p>
+          <p class="site-footer__tag">Keep the lights low. Return when you need quiet rooms.</p>
+        </div>
+        <nav class="site-footer__nav" aria-label="Footer">
+          <a href="soft-abyss-homepage.html">Homepage</a>
+          <a href="soft-abyss-experiences.html" aria-current="page">Experiences</a>
+          <a href="soft-abyss-mixer.html">Mixer</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

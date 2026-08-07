@@ -14,6 +14,7 @@ High-fidelity interactive HTML, dark theme only:
 | File | What |
 |------|------|
 | [`prototypes/soft-abyss-homepage.html`](./prototypes/soft-abyss-homepage.html) | Atmospheric homepage entry |
+| [`prototypes/soft-abyss-experiences.html`](./prototypes/soft-abyss-experiences.html) | Experiences gallery (enter/return hub) |
 | [`prototypes/soft-abyss-mixer.html`](./prototypes/soft-abyss-mixer.html) | Ambient Sanctuary Mixer |
 | [`prototypes/soft-abyss-tape-07.html`](./prototypes/soft-abyss-tape-07.html) | Experience: Tape 07 — The Quiet Frequency |
 | [`prototypes/soft-abyss-house-that-remembers.html`](./prototypes/soft-abyss-house-that-remembers.html) | Experience: The House That Remembers |
