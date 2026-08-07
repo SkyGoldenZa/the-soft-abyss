@@ -1,0 +1,1831 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0c0c0f" />
+  <meta name="description" content="Ambient Sanctuary Mixer — layered soundscape for The Soft Abyss. Low stimulation by default. Never autoplays. Shareable state." />
+  <title>Ambient Sanctuary Mixer — The Soft Abyss</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" />
+  <style>
+    :root {
+      --bg: #0c0c0f;
+      --surface: #141418;
+      --bg-soft: #1a1a20;
+      --fg: #e8e4df;
+      --muted: #9a9590;
+      --text-tertiary: #6b6662;
+      --border: #2a2833;
+      --border-soft: #3d3a4a;
+      --accent: #8b7aa8;
+      --gold: #c9a66b;
+      --font-display: "Literata", "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+      --font-body: Inter, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "IBM Plex Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --radius: 8px;
+      --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+      --space-5: 20px; --space-6: 24px; --space-7: 32px; --space-8: 40px;
+      --space-9: 48px; --space-10: 64px; --space-11: 80px; --space-12: 96px;
+      --control-h: 44px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur: 420ms;
+      --dur-slow: 560ms;
+      --max-read: 65ch;
+      --max-page: 720px;
+      --header-h: 64px;
+      --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px color-mix(in srgb, var(--accent) 75%, transparent);
+      --slider-track: var(--border);
+      --slider-fill: color-mix(in srgb, var(--accent) 55%, var(--border-soft));
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--fg);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+    p { margin: 0; }
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+    }
+    :focus { outline: none; }
+    :focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+      border-radius: calc(var(--radius) - 2px);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: var(--space-4);
+      top: var(--space-4);
+      z-index: 100;
+      padding: 0 var(--space-4);
+      min-height: var(--control-h);
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      color: var(--fg);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transform: translateY(-120%);
+      transition: transform var(--dur) var(--ease-out);
+    }
+    .skip-link:focus { transform: none; box-shadow: var(--focus-ring); }
+
+    /* Atmosphere */
+    .atmosphere {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .atmosphere__haze {
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 0%, color-mix(in srgb, var(--accent) 9%, transparent) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 85% 70%, color-mix(in srgb, var(--gold) 4%, transparent) 0%, transparent 50%),
+        radial-gradient(ellipse 45% 35% at 10% 80%, color-mix(in srgb, var(--accent) 5%, transparent) 0%, transparent 45%);
+      opacity: 1;
+      transition: opacity var(--dur-slow) var(--ease-out);
+    }
+    body.is-richer .atmosphere__haze {
+      background:
+        radial-gradient(ellipse 75% 55% at 50% 0%, color-mix(in srgb, var(--accent) 14%, transparent) 0%, transparent 58%),
+        radial-gradient(ellipse 55% 45% at 80% 65%, color-mix(in srgb, var(--gold) 7%, transparent) 0%, transparent 52%),
+        radial-gradient(ellipse 50% 40% at 12% 78%, color-mix(in srgb, var(--accent) 9%, transparent) 0%, transparent 48%);
+    }
+    .atmosphere__vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 90% 80% at 50% 40%, transparent 30%, color-mix(in srgb, var(--bg) 75%, transparent) 100%);
+    }
+    .atmosphere__grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.045;
+      mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+      transition: opacity var(--dur-slow) var(--ease-out);
+    }
+    body.is-richer .atmosphere__grain { opacity: 0.065; }
+    body.is-live .atmosphere__haze {
+      /* subtle presence when audio lives — still calm */
+    }
+
+    .site {
+      position: relative;
+      z-index: 1;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header — minimal chrome */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .site-header__inner {
+      width: min(100% - 2 * var(--space-5), 960px);
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+    .wordmark {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--fg);
+      line-height: 1;
+      min-height: var(--control-h);
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-quiet {
+      display: none;
+      align-items: center;
+      gap: var(--space-1);
+    }
+    @media (min-width: 640px) {
+      .nav-quiet { display: flex; }
+      .nav-toggle { display: none !important; }
+    }
+    .nav-quiet a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      padding: 0 var(--space-3);
+      min-height: var(--control-h);
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--radius);
+      transition: color var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
+    }
+    .nav-quiet a:hover { color: var(--fg); background: color-mix(in srgb, var(--bg-soft) 80%, transparent); }
+    .nav-quiet a[aria-current="page"] {
+      color: var(--fg);
+      background: color-mix(in srgb, var(--bg-soft) 70%, transparent);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .icon-btn {
+      width: var(--control-h);
+      height: var(--control-h);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      transition: color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
+    }
+    .icon-btn:hover { color: var(--fg); border-color: var(--border-soft); background: var(--bg-soft); }
+    .icon-btn[aria-pressed="true"] {
+      color: var(--fg);
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    }
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .nav-toggle { display: inline-flex; }
+    .nav-mobile {
+      position: fixed;
+      inset: var(--header-h) 0 auto 0;
+      z-index: 35;
+      background: color-mix(in srgb, var(--bg) 96%, transparent);
+      border-bottom: 1px solid var(--border);
+      padding: var(--space-4) var(--space-5) var(--space-5);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-1);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .nav-mobile.is-open { display: flex; }
+    .nav-mobile a {
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--fg);
+      min-height: var(--control-h);
+      display: flex;
+      align-items: center;
+      padding: 0 var(--space-3);
+      border-radius: var(--radius);
+    }
+    .nav-mobile a:hover { background: var(--bg-soft); }
+    .nav-mobile a[aria-current="page"] {
+      color: var(--fg);
+      background: var(--bg-soft);
+    }
+    @media (min-width: 640px) { .nav-mobile { display: none !important; } }
+
+    /* Main mixer */
+    main {
+      flex: 1;
+      width: min(100% - 2 * var(--space-5), var(--max-page));
+      margin-inline: auto;
+      padding-block: var(--space-8) var(--space-10);
+    }
+    @media (min-width: 768px) {
+      main { padding-block: var(--space-10) var(--space-12); }
+    }
+
+    .hero {
+      margin-bottom: var(--space-8);
+    }
+    .hero__kicker {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: var(--space-4);
+    }
+    .hero__title {
+      font-size: clamp(2rem, 6vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      max-width: 14ch;
+      margin-bottom: var(--space-4);
+    }
+    .hero__line {
+      font-family: var(--font-display);
+      font-size: clamp(1.05rem, 2.2vw, 1.2rem);
+      font-weight: 400;
+      line-height: 1.55;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+      max-width: 38ch;
+      margin-bottom: var(--space-5);
+    }
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3) var(--space-5);
+      min-height: 28px;
+    }
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-tertiary);
+      flex-shrink: 0;
+      transition: background var(--dur) var(--ease-out);
+    }
+    .status-row.is-live .live-dot { background: var(--accent); }
+    .status-text {
+      font-size: 0.8125rem;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+    }
+    .status-hint {
+      font-size: 0.75rem;
+      color: var(--text-tertiary);
+      letter-spacing: 0.01em;
+    }
+
+    /* Transport panel */
+    .transport {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-5);
+      margin-bottom: var(--space-5);
+      position: relative;
+      overflow: hidden;
+    }
+    .transport::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 70% 50% at 50% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 60%);
+    }
+    .transport__inner { position: relative; z-index: 1; }
+    .transport__top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-5);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      min-height: var(--control-h);
+      padding: 0 var(--space-5);
+      border-radius: var(--radius);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      border: 1px solid transparent;
+      transition: background var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+    }
+    .btn--primary {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+    .btn--primary:hover {
+      background: color-mix(in srgb, var(--accent) 88%, var(--fg));
+      border-color: color-mix(in srgb, var(--accent) 88%, var(--fg));
+      color: var(--bg);
+    }
+    .btn--ghost {
+      background: transparent;
+      color: var(--fg);
+      border-color: var(--border-soft);
+    }
+    .btn--ghost:hover {
+      background: var(--bg-soft);
+      border-color: color-mix(in srgb, var(--border-soft) 70%, var(--fg));
+    }
+    .btn--subtle {
+      background: var(--surface);
+      color: var(--fg);
+      border-color: var(--border);
+    }
+    .btn--subtle:hover {
+      background: var(--bg-soft);
+      border-color: var(--border-soft);
+    }
+    .btn--subtle[aria-pressed="true"] {
+      border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+      color: var(--fg);
+      background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+    }
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .transport__meta {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+    @media (max-width: 520px) {
+      .transport__meta {
+        margin-left: 0;
+        width: 100%;
+        order: 10;
+      }
+    }
+
+    .master-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+    @media (min-width: 560px) {
+      .master-row {
+        grid-template-columns: 1fr auto;
+        align-items: end;
+        gap: var(--space-5);
+      }
+    }
+    .field-label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-2);
+    }
+    .field-label__name {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+    }
+    .field-label__val {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-tertiary);
+      min-width: 2.5ch;
+      text-align: right;
+    }
+
+    /* Custom range */
+    .slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: var(--control-h);
+      margin: 0;
+      background: transparent;
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+    .slider:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .slider::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 3px;
+      background: linear-gradient(
+        to right,
+        var(--slider-fill) 0%,
+        var(--slider-fill) var(--fill, 0%),
+        var(--slider-track) var(--fill, 0%),
+        var(--slider-track) 100%
+      );
+    }
+    .slider::-moz-range-track {
+      height: 6px;
+      border-radius: 3px;
+      background: var(--slider-track);
+    }
+    .slider::-moz-range-progress {
+      height: 6px;
+      border-radius: 3px;
+      background: var(--slider-fill);
+    }
+    .slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      margin-top: -7px;
+      border-radius: 50%;
+      background: var(--fg);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--border-soft) 80%, transparent);
+      transition: background var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+    }
+    .slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--fg);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--border-soft) 80%, transparent);
+    }
+    .slider:hover::-webkit-slider-thumb {
+      background: color-mix(in srgb, var(--fg) 92%, var(--accent));
+    }
+    .slider:focus-visible::-webkit-slider-thumb {
+      box-shadow: var(--focus-ring);
+    }
+    .slider:focus-visible::-moz-range-thumb {
+      box-shadow: var(--focus-ring);
+    }
+
+    .master-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    /* Stems */
+    .stems-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-5);
+      margin-bottom: var(--space-5);
+    }
+    @media (min-width: 640px) {
+      .stems-panel { padding: var(--space-6); }
+    }
+    .stems-panel__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-5);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+    }
+    .stems-panel__title {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .stems-panel__note {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+
+    .stem {
+      display: grid;
+      gap: var(--space-3);
+      padding-block: var(--space-4);
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+    }
+    .stem:last-child { border-bottom: 0; padding-bottom: 0; }
+    .stem:first-of-type { padding-top: 0; }
+    .stem.is-muted .stem__title,
+    .stem.is-muted .stem__desc {
+      opacity: 0.55;
+    }
+    .stem__header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+    .stem__identity { min-width: 0; flex: 1; }
+    .stem__title {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--fg);
+      margin-bottom: 2px;
+      transition: opacity var(--dur) var(--ease-out);
+    }
+    .stem__desc {
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 42ch;
+      transition: opacity var(--dur) var(--ease-out);
+    }
+    .stem__controls {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: var(--space-2) var(--space-3);
+      align-items: center;
+    }
+    .stem__val {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-tertiary);
+      min-width: 2.75ch;
+      text-align: right;
+    }
+    .stem-mute {
+      width: var(--control-h);
+      height: var(--control-h);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      transition: color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
+    }
+    .stem-mute:hover {
+      color: var(--fg);
+      border-color: var(--border-soft);
+      background: var(--bg-soft);
+    }
+    .stem-mute[aria-pressed="true"] {
+      color: var(--fg);
+      border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+    }
+    .stem-mute svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .stem-mute .stem-mute-slash { opacity: 0; transition: opacity var(--dur) var(--ease-out); }
+    .stem-mute[aria-pressed="true"] .stem-mute-slash { opacity: 1; }
+
+    /* Options + share */
+    .side-grid {
+      display: grid;
+      gap: var(--space-5);
+    }
+    @media (min-width: 640px) {
+      .side-grid { grid-template-columns: 1fr 1fr; gap: var(--space-5); }
+    }
+    .option-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-5);
+    }
+    .option-card__title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: var(--space-2);
+    }
+    .option-card__desc {
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-bottom: var(--space-4);
+      max-width: 36ch;
+    }
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      min-height: var(--control-h);
+    }
+    .switch-row__label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--fg);
+    }
+    .switch {
+      position: relative;
+      width: 48px;
+      height: 28px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg);
+      transition: background var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
+    }
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--muted);
+      transition: transform var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
+    }
+    .switch[aria-checked="true"] {
+      background: color-mix(in srgb, var(--accent) 28%, var(--bg));
+      border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+    }
+    .switch[aria-checked="true"]::after {
+      transform: translateX(20px);
+      background: var(--fg);
+    }
+
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+    .share-feedback {
+      margin-top: var(--space-3);
+      min-height: 1.25em;
+      font-size: 0.8125rem;
+      color: var(--text-tertiary);
+    }
+    .share-feedback.is-ok { color: var(--muted); }
+
+    .footnote {
+      margin-top: var(--space-7);
+      padding-top: var(--space-5);
+      border-top: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+    }
+    .footnote p {
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      color: var(--text-tertiary);
+      max-width: var(--max-read);
+    }
+    .footnote p + p { margin-top: var(--space-2); }
+
+    /* Footer */
+    .site-footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding-block: var(--space-6) var(--space-8);
+    }
+    .site-footer__inner {
+      width: min(100% - 2 * var(--space-5), 960px);
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+    @media (min-width: 640px) {
+      .site-footer__inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+    }
+    .site-footer__brand {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: var(--space-2);
+    }
+    .site-footer__tag {
+      font-size: 0.875rem;
+      color: var(--muted);
+      max-width: 36ch;
+      line-height: 1.55;
+    }
+    .site-footer__nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-4);
+    }
+    .site-footer__nav a {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .site-footer__nav a:hover { color: var(--fg); }
+    .site-footer__meta {
+      font-size: 0.75rem;
+      color: var(--text-tertiary);
+      letter-spacing: 0.02em;
+      margin-top: var(--space-2);
+    }
+
+    /* Float mute */
+    .float-mute {
+      position: fixed;
+      right: var(--space-4);
+      bottom: var(--space-4);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: var(--control-h);
+      padding: 0 var(--space-4) 0 var(--space-3);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--muted);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      box-shadow: 0 8px 28px color-mix(in srgb, var(--bg) 55%, transparent);
+      transition: color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
+    }
+    .float-mute:hover {
+      color: var(--fg);
+      border-color: var(--border-soft);
+      background: var(--bg-soft);
+    }
+    .float-mute[aria-pressed="true"] {
+      color: var(--fg);
+      border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+    }
+    .float-mute svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .float-mute__label { display: none; }
+    @media (min-width: 480px) { .float-mute__label { display: inline; } }
+
+    /* Motion */
+    @media (prefers-reduced-motion: no-preference) {
+      .soft-in {
+        animation: soft-in var(--dur-slow) var(--ease-out) both;
+      }
+      .soft-in-d1 { animation-delay: 60ms; }
+      .soft-in-d2 { animation-delay: 120ms; }
+      .soft-in-d3 { animation-delay: 180ms; }
+      @keyframes soft-in {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: none; }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Screen reader only */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to mixer</a>
+
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atmosphere__haze"></div>
+    <div class="atmosphere__vignette"></div>
+    <div class="atmosphere__grain"></div>
+  </div>
+
+  <div class="site">
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="wordmark" href="soft-abyss-homepage.html">The Soft Abyss</a>
+        <nav class="nav-quiet" aria-label="Primary">
+          <a href="soft-abyss-homepage.html">Homepage</a>
+          <a href="soft-abyss-homepage.html#experiences">Experiences</a>
+          <a href="soft-abyss-mixer.html" aria-current="page">Mixer</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="header-mute" aria-pressed="true" aria-label="Sanctuary sound is muted. Activate to unmute." title="Global mute">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+              <path class="mute-slash" d="M23 9l-6 6M17 9l6 6"/>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-mobile" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav-mobile" id="nav-mobile" aria-label="Mobile">
+      <a href="soft-abyss-homepage.html">Homepage</a>
+      <a href="soft-abyss-homepage.html#experiences">Experiences</a>
+      <a href="soft-abyss-mixer.html" aria-current="page">Mixer</a>
+    </nav>
+
+    <main id="main">
+      <header class="hero soft-in">
+        <p class="hero__kicker">Flagship return</p>
+        <h1 class="hero__title">Ambient Sanctuary Mixer</h1>
+        <p class="hero__line">Layer quiet frequencies until the room feels held. Your mix lives in the address bar. Mute stays within reach.</p>
+        <div class="status-row" id="status-row">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="status-text" id="status-text">Stems rest until you invite them.</span>
+          <span class="status-hint" id="status-hint">Ambient placeholders · never autoplays</span>
+        </div>
+      </header>
+
+      <section class="transport soft-in soft-in-d1" aria-labelledby="transport-title">
+        <div class="transport__inner">
+          <h2 class="sr-only" id="transport-title">Transport</h2>
+          <div class="transport__top">
+            <button type="button" class="btn btn--primary" id="invite-btn" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <span id="invite-label">Invite sound</span>
+            </button>
+            <button type="button" class="btn btn--ghost" id="global-mute-btn" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+                <path class="mute-slash" d="M23 9l-6 6M17 9l6 6"/>
+              </svg>
+              <span id="global-mute-label">Muted</span>
+            </button>
+            <span class="transport__meta" id="placeholder-badge">Procedural placeholders</span>
+          </div>
+
+          <div class="master-row">
+            <div>
+              <div class="field-label">
+                <span class="field-label__name" id="master-label">Master volume</span>
+                <span class="field-label__val" id="master-val" aria-hidden="true">60</span>
+              </div>
+              <input
+                class="slider"
+                type="range"
+                id="master-slider"
+                min="0"
+                max="100"
+                value="60"
+                step="1"
+                aria-labelledby="master-label"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="60"
+                aria-valuetext="60 percent"
+              />
+            </div>
+            <div class="master-actions">
+              <button type="button" class="btn btn--subtle" id="reset-btn">Return to calm</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stems-panel soft-in soft-in-d2" aria-labelledby="stems-title">
+        <div class="stems-panel__head">
+          <h2 class="stems-panel__title" id="stems-title">Curated stems</h2>
+          <p class="stems-panel__note">Independent layers</p>
+        </div>
+        <div id="stems" role="list"></div>
+      </section>
+
+      <div class="side-grid soft-in soft-in-d3">
+        <section class="option-card" aria-labelledby="atmosphere-title">
+          <h2 class="option-card__title" id="atmosphere-title">Atmosphere</h2>
+          <p class="option-card__desc">Low stimulation is the default. A richer haze is available if you want a little more depth — still calm, still quiet.</p>
+          <div class="switch-row">
+            <span class="switch-row__label" id="richer-label">Richer atmosphere</span>
+            <button
+              type="button"
+              class="switch"
+              id="richer-toggle"
+              role="switch"
+              aria-checked="false"
+              aria-labelledby="richer-label"
+            ></button>
+          </div>
+        </section>
+
+        <section class="option-card" aria-labelledby="share-title">
+          <h2 class="option-card__title" id="share-title">Share this mix</h2>
+          <p class="option-card__desc">The address already holds your volumes and mute states. Copy a link for later, or for someone who needs the same quiet.</p>
+          <div class="share-actions">
+            <button type="button" class="btn btn--ghost" id="copy-link-btn">Copy mix link</button>
+            <button type="button" class="btn btn--subtle" id="clear-url-btn">Clear URL state</button>
+          </div>
+          <p class="share-feedback" id="share-feedback" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <aside class="footnote" aria-label="Sensory notes">
+        <p>Sensory: soft procedural drones and noise beds stand in for real stems. Nothing jumps. Motion is ceremonial (300–600ms) and honors reduced motion.</p>
+        <p>Preferences remember you on this device. Sound begins only when you invite it.</p>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div>
+          <p class="site-footer__brand">The Soft Abyss</p>
+          <p class="site-footer__tag">A permanent digital sanctuary. Cozy comfort and gentle cosmic dread, side by side.</p>
+        </div>
+        <div>
+          <nav class="site-footer__nav" aria-label="Footer">
+            <a href="soft-abyss-homepage.html">Homepage</a>
+            <a href="soft-abyss-homepage.html#experiences">Experiences</a>
+            <a href="soft-abyss-mixer.html" aria-current="page">Mixer</a>
+            <a href="soft-abyss-homepage.html#support">Support</a>
+          </nav>
+          <p class="site-footer__meta">Keep the lights low.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <button type="button" class="float-mute" id="float-mute" aria-pressed="true" aria-label="Sanctuary sound is muted. Activate to unmute.">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+      <path class="mute-slash" d="M23 9l-6 6M17 9l6 6"/>
+    </svg>
+    <span class="float-mute__label" id="float-mute-label">Muted</span>
+  </button>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var STORAGE_KEY = "soft-abyss-mixer-v1";
+    var prefersReduced =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var RAMP = prefersReduced ? 0.04 : 0.45;
+
+    var STEM_DEFS = [
+      {
+        id: "lofi",
+        name: "LoFi",
+        desc: "Warm bed, soft edges — a quiet pulse under the room.",
+        defaultVol: 42
+      },
+      {
+        id: "synthwave",
+        name: "Synthwave",
+        desc: "Distant haze, detuned and low. Nostalgia without neon.",
+        defaultVol: 18
+      },
+      {
+        id: "drones",
+        name: "Soft drones",
+        desc: "Slow sine weight. The floor of the sanctuary.",
+        defaultVol: 28
+      },
+      {
+        id: "environmental",
+        name: "Environmental",
+        desc: "Rain room, soft weather — air moving somewhere nearby.",
+        defaultVol: 35
+      },
+      {
+        id: "cosmic",
+        name: "Light cosmic",
+        desc: "A thin shimmer at the edge of hearing. Gentle dread, held far.",
+        defaultVol: 12
+      }
+    ];
+
+    var state = {
+      playing: false,
+      globalMute: true,
+      master: 60,
+      richer: false,
+      stems: {}
+    };
+
+    STEM_DEFS.forEach(function (s) {
+      state.stems[s.id] = { vol: s.defaultVol, mute: false };
+    });
+
+    var audioCtx = null;
+    var masterGain = null;
+    var stemNodes = {}; /* id -> { gain, dispose? } */
+    var urlWriteTimer = null;
+    var storageTimer = null;
+
+    /* ---------- DOM ---------- */
+    var el = {
+      statusRow: document.getElementById("status-row"),
+      statusText: document.getElementById("status-text"),
+      statusHint: document.getElementById("status-hint"),
+      inviteBtn: document.getElementById("invite-btn"),
+      inviteLabel: document.getElementById("invite-label"),
+      globalMuteBtn: document.getElementById("global-mute-btn"),
+      globalMuteLabel: document.getElementById("global-mute-label"),
+      masterSlider: document.getElementById("master-slider"),
+      masterVal: document.getElementById("master-val"),
+      resetBtn: document.getElementById("reset-btn"),
+      stems: document.getElementById("stems"),
+      richerToggle: document.getElementById("richer-toggle"),
+      copyLinkBtn: document.getElementById("copy-link-btn"),
+      clearUrlBtn: document.getElementById("clear-url-btn"),
+      shareFeedback: document.getElementById("share-feedback"),
+      headerMute: document.getElementById("header-mute"),
+      floatMute: document.getElementById("float-mute"),
+      floatMuteLabel: document.getElementById("float-mute-label"),
+      navToggle: document.getElementById("nav-toggle"),
+      navMobile: document.getElementById("nav-mobile")
+    };
+
+    /* ---------- State load / save ---------- */
+    function clamp(n, a, b) {
+      return Math.max(a, Math.min(b, n));
+    }
+
+    function parseIntSafe(v, fallback) {
+      var n = parseInt(v, 10);
+      return isNaN(n) ? fallback : n;
+    }
+
+    function loadFromObject(obj) {
+      if (!obj || typeof obj !== "object") return;
+      if (typeof obj.master === "number") state.master = clamp(Math.round(obj.master), 0, 100);
+      if (typeof obj.globalMute === "boolean") state.globalMute = obj.globalMute;
+      if (typeof obj.richer === "boolean") state.richer = obj.richer;
+      if (obj.stems && typeof obj.stems === "object") {
+        STEM_DEFS.forEach(function (s) {
+          var t = obj.stems[s.id];
+          if (!t) return;
+          if (typeof t.vol === "number") state.stems[s.id].vol = clamp(Math.round(t.vol), 0, 100);
+          if (typeof t.mute === "boolean") state.stems[s.id].mute = t.mute;
+        });
+      }
+    }
+
+    function encodeState() {
+      /* Compact hash: m=master&g=0|1&r=0|1&s=id:vol:mute,... */
+      var parts = [
+        "m=" + state.master,
+        "g=" + (state.globalMute ? 1 : 0),
+        "r=" + (state.richer ? 1 : 0)
+      ];
+      var stemParts = STEM_DEFS.map(function (s) {
+        var t = state.stems[s.id];
+        return s.id + ":" + t.vol + ":" + (t.mute ? 1 : 0);
+      });
+      parts.push("s=" + stemParts.join(","));
+      return parts.join("&");
+    }
+
+    function decodeState(str) {
+      if (!str) return false;
+      var clean = str.replace(/^[#?]/, "");
+      if (!clean) return false;
+      var params = {};
+      clean.split("&").forEach(function (pair) {
+        var i = pair.indexOf("=");
+        if (i === -1) return;
+        var k = decodeURIComponent(pair.slice(0, i));
+        var v = decodeURIComponent(pair.slice(i + 1));
+        params[k] = v;
+      });
+      if (params.m !== undefined) state.master = clamp(parseIntSafe(params.m, state.master), 0, 100);
+      if (params.g !== undefined) state.globalMute = params.g === "1" || params.g === "true";
+      if (params.r !== undefined) state.richer = params.r === "1" || params.r === "true";
+      if (params.s) {
+        params.s.split(",").forEach(function (chunk) {
+          var bits = chunk.split(":");
+          if (bits.length < 2) return;
+          var id = bits[0];
+          if (!state.stems[id]) return;
+          state.stems[id].vol = clamp(parseIntSafe(bits[1], state.stems[id].vol), 0, 100);
+          if (bits[2] !== undefined) state.stems[id].mute = bits[2] === "1" || bits[2] === "true";
+        });
+      }
+      return true;
+    }
+
+    function loadPreferences() {
+      /* Priority: URL hash/query > localStorage > defaults */
+      var fromUrl = false;
+      try {
+        if (window.location.hash && window.location.hash.length > 1) {
+          fromUrl = decodeState(window.location.hash);
+        } else if (window.location.search && window.location.search.length > 1) {
+          fromUrl = decodeState(window.location.search);
+        }
+      } catch (e) {}
+
+      if (!fromUrl) {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) loadFromObject(JSON.parse(raw));
+        } catch (e2) {}
+      }
+    }
+
+    function persistLocal() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            master: state.master,
+            globalMute: state.globalMute,
+            richer: state.richer,
+            stems: state.stems
+          })
+        );
+      } catch (e) {}
+    }
+
+    function schedulePersist() {
+      if (storageTimer) clearTimeout(storageTimer);
+      storageTimer = setTimeout(persistLocal, 200);
+    }
+
+    function writeUrl(replace) {
+      var encoded = encodeState();
+      var url = window.location.pathname + window.location.search.split("#")[0];
+      /* Keep clean path; put state in hash */
+      var next = url.split("?")[0] + "#" + encoded;
+      try {
+        if (replace) history.replaceState(null, "", next);
+        else history.replaceState(null, "", next);
+      } catch (e) {}
+    }
+
+    function scheduleUrlWrite() {
+      if (urlWriteTimer) clearTimeout(urlWriteTimer);
+      urlWriteTimer = setTimeout(function () {
+        writeUrl(true);
+      }, 180);
+    }
+
+    function clearUrlState() {
+      try {
+        history.replaceState(null, "", window.location.pathname);
+      } catch (e) {}
+      if (el.shareFeedback) {
+        el.shareFeedback.textContent = "URL state cleared. Local preferences remain.";
+        el.shareFeedback.classList.add("is-ok");
+      }
+    }
+
+    /* ---------- Audio graph ---------- */
+    function createNoiseBuffer(ctx, seconds, color) {
+      var len = Math.floor(ctx.sampleRate * seconds);
+      var buffer = ctx.createBuffer(1, len, ctx.sampleRate);
+      var data = buffer.getChannelData(0);
+      var last = 0;
+      for (var i = 0; i < len; i++) {
+        var white = Math.random() * 2 - 1;
+        if (color === "brown") {
+          last = (last + 0.02 * white) / 1.02;
+          data[i] = last * 3.5;
+        } else if (color === "pink") {
+          /* simple-ish pink approximation */
+          last = 0.98 * last + 0.02 * white;
+          data[i] = (white + last) * 0.5;
+        } else {
+          data[i] = white;
+        }
+      }
+      return buffer;
+    }
+
+    function rampGain(g, value, t) {
+      if (!g || !audioCtx) return;
+      var now = audioCtx.currentTime;
+      var time = t != null ? t : RAMP;
+      g.gain.cancelScheduledValues(now);
+      g.gain.setValueAtTime(g.gain.value, now);
+      g.gain.linearRampToValueAtTime(value, now + time);
+    }
+
+    function buildStem(id) {
+      if (!audioCtx || !masterGain || stemNodes[id]) return;
+      var g = audioCtx.createGain();
+      g.gain.value = 0;
+      g.connect(masterGain);
+
+      var disposables = [];
+      var lfo = null;
+      var lfoGain = null;
+
+      function addOsc(freq, type, gainVal, detune) {
+        var osc = audioCtx.createOscillator();
+        var og = audioCtx.createGain();
+        var filter = audioCtx.createBiquadFilter();
+        osc.type = type || "sine";
+        osc.frequency.value = freq;
+        if (detune) osc.detune.value = detune;
+        filter.type = "lowpass";
+        filter.frequency.value = 800;
+        filter.Q.value = 0.5;
+        og.gain.value = gainVal;
+        osc.connect(filter);
+        filter.connect(og);
+        og.connect(g);
+        osc.start();
+        disposables.push(osc, og, filter);
+        return { osc: osc, gain: og, filter: filter };
+      }
+
+      function addNoise(color, filterFreq, gainVal, type) {
+        var src = audioCtx.createBufferSource();
+        src.buffer = createNoiseBuffer(audioCtx, 3, color);
+        src.loop = true;
+        var filter = audioCtx.createBiquadFilter();
+        filter.type = type || "lowpass";
+        filter.frequency.value = filterFreq;
+        filter.Q.value = 0.4;
+        var ng = audioCtx.createGain();
+        ng.gain.value = gainVal;
+        src.connect(filter);
+        filter.connect(ng);
+        ng.connect(g);
+        src.start();
+        disposables.push(src, filter, ng);
+        return { src: src, filter: filter, gain: ng };
+      }
+
+      if (id === "lofi") {
+        addNoise("pink", 900, 0.07, "lowpass");
+        addOsc(98, "triangle", 0.035, -8);
+        addOsc(147, "sine", 0.02, 5);
+        /* subtle amplitude wobble via LFO on a low sine */
+        var bed = addOsc(55, "sine", 0.04, 0);
+        lfo = audioCtx.createOscillator();
+        lfoGain = audioCtx.createGain();
+        lfo.frequency.value = 0.12;
+        lfoGain.gain.value = 0.012;
+        lfo.connect(lfoGain);
+        lfoGain.connect(bed.gain.gain);
+        lfo.start();
+        disposables.push(lfo, lfoGain);
+      } else if (id === "synthwave") {
+        var a = addOsc(110, "sawtooth", 0.018, -12);
+        var b = addOsc(165, "square", 0.01, 7);
+        a.filter.frequency.value = 480;
+        b.filter.frequency.value = 360;
+        addOsc(55, "triangle", 0.02, 0);
+        lfo = audioCtx.createOscillator();
+        lfoGain = audioCtx.createGain();
+        lfo.frequency.value = 0.07;
+        lfoGain.gain.value = 80;
+        lfo.connect(lfoGain);
+        lfoGain.connect(a.filter.frequency);
+        lfo.start();
+        disposables.push(lfo, lfoGain);
+      } else if (id === "drones") {
+        addOsc(48, "sine", 0.08, 0);
+        addOsc(72, "sine", 0.045, 4);
+        addOsc(96, "triangle", 0.02, -6);
+        addOsc(144, "sine", 0.012, 2);
+      } else if (id === "environmental") {
+        addNoise("brown", 420, 0.11, "lowpass");
+        addNoise("white", 1800, 0.018, "bandpass");
+        var drip = addNoise("pink", 2400, 0.012, "highpass");
+        if (drip && drip.filter) drip.filter.Q.value = 0.3;
+      } else if (id === "cosmic") {
+        addOsc(330, "sine", 0.012, 0);
+        addOsc(495, "sine", 0.008, 11);
+        addOsc(660, "triangle", 0.005, -9);
+        addNoise("pink", 3200, 0.008, "highpass");
+        lfo = audioCtx.createOscillator();
+        lfoGain = audioCtx.createGain();
+        lfo.frequency.value = 0.05;
+        lfoGain.gain.value = 0.006;
+        var shimmer = addOsc(880, "sine", 0.006, 0);
+        lfo.connect(lfoGain);
+        lfoGain.connect(shimmer.gain.gain);
+        lfo.start();
+        disposables.push(lfo, lfoGain);
+      }
+
+      stemNodes[id] = { gain: g, disposables: disposables };
+      applyStemGain(id);
+    }
+
+    function ensureAudio() {
+      if (audioCtx) return true;
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return false;
+      audioCtx = new Ctx();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0;
+      masterGain.connect(audioCtx.destination);
+      STEM_DEFS.forEach(function (s) {
+        buildStem(s.id);
+      });
+      applyMasterGain();
+      return true;
+    }
+
+    function stemEffectiveLevel(id) {
+      var t = state.stems[id];
+      if (!t || t.mute) return 0;
+      /* Per-stem max kept soft; richer boosts slightly */
+      var base = (t.vol / 100) * 0.55;
+      if (state.richer) base *= 1.12;
+      return base;
+    }
+
+    function applyStemGain(id) {
+      var node = stemNodes[id];
+      if (!node) return;
+      var level = state.playing ? stemEffectiveLevel(id) : 0;
+      rampGain(node.gain, level);
+    }
+
+    function applyAllStemGains() {
+      STEM_DEFS.forEach(function (s) {
+        applyStemGain(s.id);
+      });
+    }
+
+    function applyMasterGain() {
+      if (!masterGain) return;
+      var level = 0;
+      if (state.playing && !state.globalMute) {
+        level = (state.master / 100) * 0.35;
+        if (state.richer) level *= 1.08;
+      }
+      rampGain(masterGain, level);
+    }
+
+    function applyAllAudio() {
+      applyMasterGain();
+      applyAllStemGains();
+    }
+
+    /* ---------- UI sync ---------- */
+    function setSliderFill(input, value) {
+      if (!input) return;
+      input.style.setProperty("--fill", clamp(value, 0, 100) + "%");
+      input.value = String(value);
+      input.setAttribute("aria-valuenow", String(value));
+      input.setAttribute("aria-valuetext", value + " percent");
+    }
+
+    function updateMuteIcons() {
+      var muted = state.globalMute || !state.playing;
+      document.querySelectorAll(".mute-slash").forEach(function (path) {
+        path.style.opacity = muted || state.globalMute ? "1" : "0";
+      });
+    }
+
+    function updateMuteUI() {
+      var pressed = state.globalMute;
+      var label = pressed
+        ? "Sanctuary sound is muted. Activate to unmute."
+        : "Sanctuary sound is on. Activate to mute.";
+      [el.headerMute, el.floatMute, el.globalMuteBtn].forEach(function (btn) {
+        if (!btn) return;
+        btn.setAttribute("aria-pressed", pressed ? "true" : "false");
+        btn.setAttribute("aria-label", label);
+      });
+      if (el.globalMuteLabel) {
+        el.globalMuteLabel.textContent = pressed ? "Muted" : "Sound open";
+      }
+      if (el.floatMuteLabel) {
+        if (pressed) el.floatMuteLabel.textContent = "Muted";
+        else if (state.playing) el.floatMuteLabel.textContent = "Sound on";
+        else el.floatMuteLabel.textContent = "Muted";
+      }
+      updateMuteIcons();
+    }
+
+    function updateStatus() {
+      var live = state.playing && !state.globalMute;
+      if (el.statusRow) el.statusRow.classList.toggle("is-live", live);
+      document.body.classList.toggle("is-live", live);
+      if (!el.statusText) return;
+      if (!state.playing) {
+        el.statusText.textContent = "Stems rest until you invite them.";
+      } else if (state.globalMute) {
+        el.statusText.textContent = "The mix is ready, but the room is muted.";
+      } else {
+        el.statusText.textContent = "A layered sanctuary holds the air.";
+      }
+    }
+
+    function updateInviteUI() {
+      if (!el.inviteBtn) return;
+      el.inviteBtn.setAttribute("aria-pressed", state.playing ? "true" : "false");
+      if (el.inviteLabel) {
+        el.inviteLabel.textContent = state.playing ? "Release sound" : "Invite sound";
+      }
+      /* Swap icon path feel via label only — keep simple */
+      var svg = el.inviteBtn.querySelector("svg path");
+      if (svg) {
+        if (state.playing) {
+          svg.setAttribute("d", "M6 6h4v12H6zm8 0h4v12h-4z");
+        } else {
+          svg.setAttribute("d", "M8 5v14l11-7z");
+        }
+      }
+    }
+
+    function updateMasterUI() {
+      setSliderFill(el.masterSlider, state.master);
+      if (el.masterVal) el.masterVal.textContent = String(state.master);
+    }
+
+    function updateRicherUI() {
+      document.body.classList.toggle("is-richer", state.richer);
+      if (el.richerToggle) {
+        el.richerToggle.setAttribute("aria-checked", state.richer ? "true" : "false");
+      }
+    }
+
+    function updateStemUI(id) {
+      var row = document.querySelector('[data-stem="' + id + '"]');
+      if (!row) return;
+      var t = state.stems[id];
+      row.classList.toggle("is-muted", t.mute);
+      var slider = row.querySelector(".stem-slider");
+      var val = row.querySelector(".stem__val");
+      var muteBtn = row.querySelector(".stem-mute");
+      if (slider) {
+        setSliderFill(slider, t.vol);
+        slider.disabled = t.mute;
+      }
+      if (val) val.textContent = String(t.vol);
+      if (muteBtn) {
+        muteBtn.setAttribute("aria-pressed", t.mute ? "true" : "false");
+        muteBtn.setAttribute(
+          "aria-label",
+          t.mute ? "Unmute " + STEM_DEFS.find(function (s) { return s.id === id; }).name : "Mute " + STEM_DEFS.find(function (s) { return s.id === id; }).name
+        );
+      }
+    }
+
+    function updateAllUI() {
+      updateMasterUI();
+      updateInviteUI();
+      updateMuteUI();
+      updateStatus();
+      updateRicherUI();
+      STEM_DEFS.forEach(function (s) {
+        updateStemUI(s.id);
+      });
+    }
+
+    /* ---------- Stem list render ---------- */
+    function renderStems() {
+      if (!el.stems) return;
+      var frag = document.createDocumentFragment();
+      STEM_DEFS.forEach(function (s) {
+        var t = state.stems[s.id];
+        var article = document.createElement("article");
+        article.className = "stem" + (t.mute ? " is-muted" : "");
+        article.setAttribute("data-stem", s.id);
+        article.setAttribute("role", "listitem");
+
+        article.innerHTML =
+          '<div class="stem__header">' +
+            '<div class="stem__identity">' +
+              '<h3 class="stem__title">' + s.name + "</h3>" +
+              '<p class="stem__desc">' + s.desc + "</p>" +
+            "</div>" +
+          "</div>" +
+          '<div class="stem__controls">' +
+            '<input class="slider stem-slider" type="range" min="0" max="100" step="1" ' +
+              'value="' + t.vol + '" ' +
+              'aria-label="' + s.name + ' volume" ' +
+              'aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + t.vol + '" ' +
+              'aria-valuetext="' + t.vol + ' percent" ' +
+              (t.mute ? "disabled " : "") +
+            "/>" +
+            '<span class="stem__val" aria-hidden="true">' + t.vol + "</span>" +
+            '<button type="button" class="stem-mute" aria-pressed="' + (t.mute ? "true" : "false") + '" ' +
+              'aria-label="' + (t.mute ? "Unmute " : "Mute ") + s.name + '">' +
+              '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+                '<path d="M11 5L6 9H3v6h3l5 4V5z"/>' +
+                '<path class="stem-mute-slash" d="M23 9l-6 6M17 9l6 6"/>' +
+              "</svg>" +
+            "</button>" +
+          "</div>";
+
+        frag.appendChild(article);
+      });
+      el.stems.innerHTML = "";
+      el.stems.appendChild(frag);
+
+      STEM_DEFS.forEach(function (s) {
+        var row = el.stems.querySelector('[data-stem="' + s.id + '"]');
+        if (!row) return;
+        var slider = row.querySelector(".stem-slider");
+        var muteBtn = row.querySelector(".stem-mute");
+        setSliderFill(slider, state.stems[s.id].vol);
+        if (slider) {
+          slider.addEventListener("input", function () {
+            var v = clamp(parseIntSafe(slider.value, 0), 0, 100);
+            state.stems[s.id].vol = v;
+            setSliderFill(slider, v);
+            var val = row.querySelector(".stem__val");
+            if (val) val.textContent = String(v);
+            applyStemGain(s.id);
+            schedulePersist();
+            scheduleUrlWrite();
+          });
+        }
+        if (muteBtn) {
+          muteBtn.addEventListener("click", function () {
+            state.stems[s.id].mute = !state.stems[s.id].mute;
+            updateStemUI(s.id);
+            applyStemGain(s.id);
+            schedulePersist();
+            scheduleUrlWrite();
+          });
+        }
+      });
+    }
+
+    /* ---------- Actions ---------- */
+    function inviteSound() {
+      if (!ensureAudio()) {
+        if (el.statusText) {
+          el.statusText.textContent = "This browser cannot open the audio room.";
+        }
+        return;
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      state.playing = true;
+      if (state.globalMute) {
+        /* inviting sound opens the mute as well — user intent is clear */
+        state.globalMute = false;
+      }
+      applyAllAudio();
+      updateAllUI();
+      schedulePersist();
+      scheduleUrlWrite();
+    }
+
+    function releaseSound() {
+      state.playing = false;
+      applyAllAudio();
+      updateAllUI();
+      schedulePersist();
+      scheduleUrlWrite();
+    }
+
+    function toggleInvite() {
+      if (state.playing) releaseSound();
+      else inviteSound();
+    }
+
+    function setGlobalMute(next) {
+      state.globalMute = !!next;
+      /* Mute never starts audio; unmute while not playing stays silent until invite */
+      applyMasterGain();
+      updateMuteUI();
+      updateStatus();
+      schedulePersist();
+      scheduleUrlWrite();
+    }
+
+    function toggleGlobalMute() {
+      if (state.globalMute) {
+        /* Unmute: if not playing, invite */
+        if (!state.playing) {
+          inviteSound();
+          return;
+        }
+        setGlobalMute(false);
+      } else {
+        setGlobalMute(true);
+      }
+    }
+
+    function resetToCalm() {
+      state.master = 60;
+      state.globalMute = true;
+      state.richer = false;
+      STEM_DEFS.forEach(function (s) {
+        state.stems[s.id] = { vol: s.defaultVol, mute: false };
+      });
+      /* Keep playing state as-is so levels apply calmly if sound is already invited */
+      applyAllAudio();
+      updateAllUI();
+      STEM_DEFS.forEach(function (s) {
+        updateStemUI(s.id);
+      });
+      schedulePersist();
+      scheduleUrlWrite();
+      if (el.shareFeedback) {
+        el.shareFeedback.textContent = "Returned to the calm default mix.";
+        el.shareFeedback.classList.add("is-ok");
+      }
+    }
+
+    function toggleRicher() {
+      state.richer = !state.richer;
+      updateRicherUI();
+      applyAllAudio();
+      schedulePersist();
+      scheduleUrlWrite();
+    }
+
+    function copyMixLink() {
+      writeUrl(true);
+      var link = window.location.href;
+      function done(ok) {
+        if (!el.shareFeedback) return;
+        el.shareFeedback.textContent = ok
+          ? "Mix link copied. Share it gently."
+          : "Could not copy — the address bar holds your mix.";
+        el.shareFeedback.classList.toggle("is-ok", ok);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(function () { done(true); }).catch(function () {
+          fallbackCopy(link, done);
+        });
+      } else {
+        fallbackCopy(link, done);
+      }
+    }
+
+    function fallbackCopy(text, done) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        done(ok);
+      } catch (e) {
+        done(false);
+      }
+    }
+
+    /* ---------- Wire events ---------- */
+    function wire() {
+      if (el.inviteBtn) el.inviteBtn.addEventListener("click", toggleInvite);
+      if (el.globalMuteBtn) el.globalMuteBtn.addEventListener("click", toggleGlobalMute);
+      if (el.headerMute) el.headerMute.addEventListener("click", toggleGlobalMute);
+      if (el.floatMute) el.floatMute.addEventListener("click", toggleGlobalMute);
+      if (el.resetBtn) el.resetBtn.addEventListener("click", resetToCalm);
+      if (el.richerToggle) el.richerToggle.addEventListener("click", toggleRicher);
+      if (el.copyLinkBtn) el.copyLinkBtn.addEventListener("click", copyMixLink);
+      if (el.clearUrlBtn) el.clearUrlBtn.addEventListener("click", clearUrlState);
+
+      if (el.masterSlider) {
+        el.masterSlider.addEventListener("input", function () {
+          state.master = clamp(parseIntSafe(el.masterSlider.value, 60), 0, 100);
+          updateMasterUI();
+          applyMasterGain();
+          schedulePersist();
+          scheduleUrlWrite();
+        });
+      }
+
+      if (el.navToggle && el.navMobile) {
+        el.navToggle.addEventListener("click", function () {
+          var open = el.navMobile.classList.toggle("is-open");
+          el.navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+          el.navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        el.navMobile.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            el.navMobile.classList.remove("is-open");
+            el.navToggle.setAttribute("aria-expanded", "false");
+            el.navToggle.setAttribute("aria-label", "Open menu");
+          });
+        });
+      }
+
+      window.addEventListener("hashchange", function () {
+        if (window.location.hash && window.location.hash.length > 1) {
+          decodeState(window.location.hash);
+          applyAllAudio();
+          updateAllUI();
+          STEM_DEFS.forEach(function (s) {
+            updateStemUI(s.id);
+          });
+        }
+      });
+
+      /* Space on invite when focused elsewhere is intentionally not bound — avoid surprise audio */
+    }
+
+    /* ---------- Boot ---------- */
+    loadPreferences();
+    renderStems();
+    updateAllUI();
+    wire();
+    /* Reflect loaded state in URL without forcing play */
+    scheduleUrlWrite();
+  })();
+  </script>
+</body>
+</html>
