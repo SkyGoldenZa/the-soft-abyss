@@ -6,7 +6,7 @@ A digital sanctuary of cozy cosmic experiences — gentle dread and quiet comfor
 - [`DESIGN.md`](./DESIGN.md) — design system (tokens, type, motion, voice, anti-patterns)
 - [`PROJECT_BRIEF.md`](./PROJECT_BRIEF.md) — vision, MVP pages, experiences, success criteria
 - [`docs/HANDOFF.md`](./docs/HANDOFF.md) — Open Design generation handoff
-- Project & income plans in [`docs/`](./docs/)
+- Project & income plans in the repo root
 
 ## Prototypes (Open Design)
 High-fidelity interactive HTML, dark theme only:
@@ -16,6 +16,8 @@ High-fidelity interactive HTML, dark theme only:
 | [`prototypes/soft-abyss-homepage.html`](./prototypes/soft-abyss-homepage.html) | Atmospheric homepage entry |
 | [`prototypes/soft-abyss-mixer.html`](./prototypes/soft-abyss-mixer.html) | Ambient Sanctuary Mixer |
 | [`prototypes/soft-abyss-tape-07.html`](./prototypes/soft-abyss-tape-07.html) | Experience: Tape 07 — The Quiet Frequency |
+| [`prototypes/soft-abyss-house-that-remembers.html`](./prototypes/soft-abyss-house-that-remembers.html) | Experience: The House That Remembers |
+| [`prototypes/soft-abyss-letter-from-the-edge.html`](./prototypes/soft-abyss-letter-from-the-edge.html) | Experience: A Letter from the Edge |
 
 Open any file in a browser. Audio is always user-initiated.
 
