@@ -1,0 +1,2084 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0c0c0f" />
+  <meta name="description" content="The House That Remembers — a navigable interior for The Soft Abyss. Hill House hush + soft Halloween warmth. Exploratory · unhurried · low stimulation." />
+  <title>The House That Remembers · The Soft Abyss</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&display=swap" />
+  <style>
+    :root {
+      --bg: #0c0c0f;
+      --surface: #141418;
+      --bg-soft: #1a1a20;
+      --fg: #e8e4df;
+      --muted: #9a9590;
+      --text-tertiary: #6b6662;
+      --border: #2a2833;
+      --border-soft: #3d3a4a;
+      --accent: #8b7aa8;
+      --gold: #c9a66b;
+      --font-display: "Literata", "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+      --font-body: Inter, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "IBM Plex Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --radius: 8px;
+      --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+      --space-5: 20px; --space-6: 24px; --space-7: 32px; --space-8: 40px;
+      --space-9: 48px; --space-10: 64px; --space-11: 80px; --space-12: 96px;
+      --control-h: 44px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur: 420ms;
+      --dur-slow: 560ms;
+      --dur-ceremonial: 700ms;
+      --max-read: 68ch;
+      --max-page: 720px;
+      --header-h: 56px;
+      --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px color-mix(in srgb, var(--accent) 75%, transparent);
+      --room-glow: color-mix(in srgb, var(--accent) 8%, transparent);
+      --room-warm: color-mix(in srgb, var(--gold) 4%, transparent);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--fg);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+    p { margin: 0; }
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+    }
+    :focus { outline: none; }
+    :focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+      border-radius: calc(var(--radius) - 2px);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: var(--space-4);
+      top: var(--space-4);
+      z-index: 100;
+      padding: 0 var(--space-4);
+      min-height: var(--control-h);
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      color: var(--fg);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transform: translateY(-120%);
+      transition: transform var(--dur) var(--ease-out);
+    }
+    .skip-link:focus { transform: none; box-shadow: var(--focus-ring); }
+
+    /* Atmosphere */
+    .atmosphere {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .atmosphere__haze {
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(ellipse 65% 45% at 50% 8%, var(--room-glow) 0%, transparent 55%),
+        radial-gradient(ellipse 40% 35% at 78% 72%, var(--room-warm) 0%, transparent 50%),
+        radial-gradient(ellipse 42% 32% at 14% 78%, color-mix(in srgb, var(--accent) 4%, transparent) 0%, transparent 48%);
+      transition: background var(--dur-ceremonial) var(--ease-out), opacity var(--dur-slow) var(--ease-out);
+    }
+    body[data-room="foyer"] .atmosphere__haze {
+      background:
+        radial-gradient(ellipse 55% 42% at 50% 12%, color-mix(in srgb, var(--accent) 9%, transparent) 0%, transparent 55%),
+        radial-gradient(ellipse 38% 30% at 70% 80%, color-mix(in srgb, var(--gold) 3%, transparent) 0%, transparent 48%);
+    }
+    body[data-room="hall"] .atmosphere__haze {
+      background:
+        radial-gradient(ellipse 40% 70% at 50% 40%, color-mix(in srgb, var(--accent) 7%, transparent) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 30% at 50% 90%, color-mix(in srgb, var(--gold) 2%, transparent) 0%, transparent 50%);
+    }
+    body[data-room="sitting"] .atmosphere__haze {
+      background:
+        radial-gradient(ellipse 50% 45% at 28% 70%, color-mix(in srgb, var(--gold) 7%, transparent) 0%, transparent 55%),
+        radial-gradient(ellipse 55% 40% at 70% 20%, color-mix(in srgb, var(--accent) 6%, transparent) 0%, transparent 50%);
+    }
+    body[data-room="window"] .atmosphere__haze {
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 30%, color-mix(in srgb, var(--accent) 10%, transparent) 0%, transparent 55%),
+        radial-gradient(ellipse 45% 35% at 80% 75%, color-mix(in srgb, var(--gold) 3.5%, transparent) 0%, transparent 48%);
+    }
+    body[data-room="threshold"] .atmosphere__haze {
+      background:
+        radial-gradient(ellipse 48% 48% at 50% 50%, color-mix(in srgb, var(--accent) 11%, transparent) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 40% at 50% 100%, color-mix(in srgb, var(--gold) 4%, transparent) 0%, transparent 50%);
+    }
+    .atmosphere__vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 88% 78% at 50% 42%, transparent 28%, color-mix(in srgb, var(--bg) 78%, transparent) 100%);
+    }
+    .atmosphere__grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.05;
+      mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+    body.is-inside .atmosphere__grain { opacity: 0.065; }
+
+    .site {
+      position: relative;
+      z-index: 1;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Minimal chrome */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
+    }
+    body.is-inside .site-header {
+      border-bottom-color: color-mix(in srgb, var(--border) 30%, transparent);
+      background: color-mix(in srgb, var(--bg) 80%, transparent);
+    }
+    .site-header__inner {
+      width: min(100% - 2 * var(--space-5), 960px);
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-width: 0;
+    }
+    .exit-link {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      min-height: var(--control-h);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 0 var(--space-2);
+      border-radius: var(--radius);
+      transition: color var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
+    }
+    .exit-link:hover { color: var(--fg); background: color-mix(in srgb, var(--bg-soft) 70%, transparent); }
+    .exit-link svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .header-room-id {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-slow) var(--ease-out);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    body.is-inside .header-room-id { opacity: 1; }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .icon-btn {
+      width: var(--control-h);
+      height: var(--control-h);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      transition: color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
+    }
+    .icon-btn:hover { color: var(--fg); border-color: var(--border-soft); background: var(--bg-soft); }
+    .icon-btn[aria-pressed="true"] {
+      color: var(--fg);
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    }
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .mute-slash { opacity: 1; transition: opacity var(--dur) var(--ease-out); }
+    body.is-audio-live:not(.is-muted) .mute-slash { opacity: 0; }
+
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      width: min(100% - 2 * var(--space-5), var(--max-page));
+      margin-inline: auto;
+      padding-block: var(--space-8) var(--space-10);
+      min-height: calc(100dvh - var(--header-h));
+    }
+    @media (min-width: 640px) {
+      .stage { padding-block: var(--space-10) var(--space-11); }
+    }
+    body.is-inside .stage {
+      width: min(100% - 2 * var(--space-4), 880px);
+      padding-bottom: calc(var(--space-10) + 72px);
+    }
+
+    .panel {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      opacity: 0;
+    }
+    .panel.is-active { display: flex; }
+    .panel.is-visible { opacity: 1; }
+    @media (prefers-reduced-motion: no-preference) {
+      .panel.is-active {
+        animation: panel-in var(--dur-ceremonial) var(--ease-out) both;
+      }
+      @keyframes panel-in {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: none; }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .panel.is-active { opacity: 1; }
+    }
+
+    /* Gate */
+    .gate {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 36rem;
+      margin-inline: auto;
+      width: 100%;
+    }
+    .gate__eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: var(--space-5);
+    }
+    .gate__title {
+      font-size: clamp(2rem, 6.5vw, 2.75rem);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: var(--space-3);
+      max-width: 14ch;
+    }
+    .gate__subtitle {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-bottom: var(--space-7);
+      max-width: 34ch;
+    }
+
+    .gate__house {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-6) var(--space-5);
+      margin-bottom: var(--space-7);
+      overflow: hidden;
+    }
+    .gate__house::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 70%, color-mix(in srgb, var(--gold) 8%, transparent), transparent 65%),
+        radial-gradient(ellipse 50% 40% at 50% 20%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%);
+    }
+    .gate__house-inner { position: relative; z-index: 1; }
+    .house-sil {
+      width: min(100%, 280px);
+      margin: 0 auto var(--space-5);
+      aspect-ratio: 5 / 4;
+    }
+    .house-sil svg { width: 100%; height: 100%; }
+    .house-label {
+      border-top: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+      padding-top: var(--space-4);
+      display: grid;
+      gap: var(--space-2);
+      text-align: center;
+    }
+    .house-label__id {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .house-label__title {
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .house-label__meta {
+      font-size: 0.8125rem;
+      color: var(--text-tertiary);
+      line-height: 1.5;
+    }
+
+    .session-notes {
+      background: color-mix(in srgb, var(--surface) 70%, transparent);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-5);
+      margin-bottom: var(--space-7);
+    }
+    .session-notes__title {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: var(--space-4);
+    }
+    .session-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 0 var(--space-3);
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .chip--gold {
+      color: var(--gold);
+      border-color: color-mix(in srgb, var(--gold) 30%, var(--border));
+      background: color-mix(in srgb, var(--gold) 8%, var(--bg));
+    }
+    .session-notes p {
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: var(--max-read);
+    }
+    .session-notes p + p { margin-top: var(--space-3); }
+    .session-list {
+      list-style: none;
+      margin: var(--space-4) 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .session-list li {
+      display: flex;
+      gap: var(--space-3);
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .session-list li::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      margin-top: 0.55em;
+      border-radius: 50%;
+      background: var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    .gate__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      min-height: var(--control-h);
+      padding: 0 var(--space-5);
+      border-radius: var(--radius);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      border: 1px solid transparent;
+      transition: background var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+    }
+    .btn--primary {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+    .btn--primary:hover {
+      background: color-mix(in srgb, var(--accent) 88%, var(--fg));
+      border-color: color-mix(in srgb, var(--accent) 88%, var(--fg));
+      color: var(--bg);
+    }
+    .btn--ghost {
+      background: transparent;
+      color: var(--fg);
+      border-color: var(--border-soft);
+    }
+    .btn--ghost:hover {
+      background: var(--bg-soft);
+      border-color: color-mix(in srgb, var(--border-soft) 70%, var(--fg));
+    }
+    .btn--subtle {
+      background: var(--surface);
+      color: var(--fg);
+      border-color: var(--border);
+    }
+    .btn--subtle:hover {
+      background: var(--bg-soft);
+      border-color: var(--border-soft);
+    }
+    .btn--subtle[aria-pressed="true"] {
+      border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+      background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+    }
+    .btn--sm {
+      min-height: 36px;
+      padding: 0 var(--space-4);
+      font-size: 0.8125rem;
+    }
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* House interior */
+    .house-frame {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      gap: var(--space-5);
+    }
+    .room-intro {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      max-width: var(--max-read);
+    }
+    .room-intro__kicker {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .room-intro__title {
+      font-size: clamp(1.5rem, 4vw, 1.875rem);
+      letter-spacing: -0.02em;
+    }
+    .room-intro__lede {
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 42ch;
+    }
+
+    .room-stage {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-height: min(52vw, 340px);
+      aspect-ratio: 16 / 11;
+      max-height: 420px;
+    }
+    @media (min-width: 640px) {
+      .room-stage {
+        min-height: 360px;
+        aspect-ratio: 16 / 10;
+      }
+    }
+
+    /* Shared room drawing */
+    .room-art {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .room-art__floor {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 38%;
+      background:
+        linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--bg) 40%, transparent) 100%),
+        repeating-linear-gradient(
+          90deg,
+          color-mix(in srgb, var(--border) 55%, transparent) 0 1px,
+          transparent 1px 28px
+        ),
+        linear-gradient(180deg, var(--bg-soft) 0%, var(--bg) 100%);
+    }
+    .room-art__wall {
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 62%;
+      background:
+        linear-gradient(180deg, color-mix(in srgb, var(--accent) 6%, var(--surface)) 0%, var(--surface) 100%);
+    }
+    .room-art__baseboard {
+      position: absolute;
+      left: 0; right: 0;
+      top: 62%;
+      height: 3px;
+      background: color-mix(in srgb, var(--border-soft) 80%, transparent);
+      transform: translateY(-50%);
+    }
+
+    /* Room-specific props (CSS shapes) */
+    .prop {
+      position: absolute;
+      pointer-events: none;
+    }
+    .prop--door {
+      width: 14%;
+      height: 42%;
+      left: 8%;
+      bottom: 38%;
+      background: linear-gradient(180deg, var(--bg-soft), var(--bg));
+      border: 1px solid var(--border-soft);
+      border-radius: 2px 2px 0 0;
+    }
+    .prop--door::after {
+      content: "";
+      position: absolute;
+      right: 12%;
+      top: 48%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--gold) 55%, var(--muted));
+    }
+    .prop--console {
+      width: 18%;
+      height: 14%;
+      left: 28%;
+      bottom: 38%;
+      background: color-mix(in srgb, var(--bg) 70%, var(--border));
+      border: 1px solid var(--border);
+      border-radius: 2px 2px 0 0;
+    }
+    .prop--console::before {
+      content: "";
+      position: absolute;
+      left: 10%; right: 10%;
+      top: -18%;
+      height: 18%;
+      background: color-mix(in srgb, var(--bg-soft) 80%, var(--border));
+      border: 1px solid var(--border);
+      border-bottom: 0;
+    }
+    .prop--hooks {
+      width: 22%;
+      height: 8%;
+      right: 12%;
+      top: 28%;
+      border-top: 1px solid var(--border-soft);
+    }
+    .prop--hooks::before,
+    .prop--hooks::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 2px;
+      height: 14px;
+      background: var(--border-soft);
+      border-radius: 1px;
+    }
+    .prop--hooks::before { left: 30%; }
+    .prop--hooks::after { left: 65%; }
+
+    .prop--runner {
+      left: 42%;
+      right: 42%;
+      bottom: 0;
+      height: 38%;
+      background: linear-gradient(180deg,
+        color-mix(in srgb, var(--accent) 12%, transparent),
+        color-mix(in srgb, var(--accent) 6%, transparent));
+      opacity: 0.55;
+    }
+    .prop--portrait {
+      width: 10%;
+      aspect-ratio: 3 / 4;
+      top: 18%;
+      border: 1px solid var(--border-soft);
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 40%, color-mix(in srgb, var(--muted) 25%, transparent), transparent 70%),
+        var(--bg);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--border) 80%, transparent);
+    }
+    .prop--portrait-a { left: 18%; }
+    .prop--portrait-b { left: 45%; top: 22%; width: 9%; }
+    .prop--portrait-c { right: 18%; left: auto; top: 16%; width: 11%; }
+    .prop--sconce {
+      width: 8px;
+      height: 22px;
+      top: 26%;
+      background: color-mix(in srgb, var(--gold) 25%, var(--border));
+      border-radius: 2px;
+      box-shadow: 0 0 18px 4px color-mix(in srgb, var(--gold) 18%, transparent);
+    }
+    .prop--sconce-l { left: 34%; }
+    .prop--sconce-r { right: 34%; left: auto; }
+
+    .prop--hearth {
+      width: 28%;
+      height: 36%;
+      left: 10%;
+      bottom: 38%;
+      background: var(--bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 2px 2px 0 0;
+    }
+    .prop--hearth::before {
+      content: "";
+      position: absolute;
+      left: 12%; right: 12%;
+      bottom: 18%;
+      top: 28%;
+      background:
+        radial-gradient(ellipse 70% 80% at 50% 90%, color-mix(in srgb, var(--gold) 35%, transparent), transparent 70%),
+        radial-gradient(ellipse 40% 50% at 45% 70%, color-mix(in srgb, var(--gold) 18%, transparent), transparent 65%);
+      border-radius: 2px;
+    }
+    .prop--hearth::after {
+      content: "";
+      position: absolute;
+      left: -6%; right: -6%;
+      top: -6%;
+      height: 10%;
+      background: color-mix(in srgb, var(--border-soft) 90%, var(--muted));
+      border-radius: 1px;
+    }
+    .prop--chair {
+      width: 16%;
+      height: 22%;
+      right: 18%;
+      bottom: 38%;
+      background: color-mix(in srgb, var(--bg-soft) 70%, var(--accent));
+      border: 1px solid var(--border);
+      border-radius: 4px 4px 0 0;
+      box-shadow: inset 0 -12px 0 color-mix(in srgb, var(--bg) 50%, transparent);
+    }
+    .prop--chair::before {
+      content: "";
+      position: absolute;
+      left: 8%; right: 8%;
+      top: -28%;
+      height: 32%;
+      background: color-mix(in srgb, var(--bg-soft) 60%, var(--accent));
+      border: 1px solid var(--border);
+      border-radius: 6px 6px 0 0;
+    }
+    .prop--booktable {
+      width: 12%;
+      height: 10%;
+      right: 36%;
+      bottom: 38%;
+      background: color-mix(in srgb, var(--bg) 60%, var(--border));
+      border: 1px solid var(--border);
+    }
+    .prop--booktable::after {
+      content: "";
+      position: absolute;
+      left: 22%; right: 22%;
+      top: -22%;
+      height: 22%;
+      background: color-mix(in srgb, var(--gold) 28%, var(--bg-soft));
+      border: 1px solid color-mix(in srgb, var(--gold) 25%, var(--border));
+      border-radius: 1px;
+    }
+
+    .prop--windowframe {
+      width: 36%;
+      height: 48%;
+      left: 50%;
+      top: 12%;
+      transform: translateX(-50%);
+      border: 2px solid var(--border-soft);
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 30%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%),
+        linear-gradient(180deg, #0a0a12 0%, #12121a 55%, color-mix(in srgb, var(--gold) 8%, #0e0e14) 100%);
+      box-shadow: inset 0 0 40px color-mix(in srgb, var(--bg) 50%, transparent);
+    }
+    .prop--windowframe::before,
+    .prop--windowframe::after {
+      content: "";
+      position: absolute;
+      background: color-mix(in srgb, var(--border-soft) 90%, transparent);
+    }
+    .prop--windowframe::before {
+      left: 50%; top: 0; bottom: 0; width: 1px; transform: translateX(-50%);
+    }
+    .prop--windowframe::after {
+      top: 50%; left: 0; right: 0; height: 1px; transform: translateY(-50%);
+    }
+    .prop--curtain-l,
+    .prop--curtain-r {
+      width: 10%;
+      height: 54%;
+      top: 10%;
+      background: linear-gradient(90deg,
+        color-mix(in srgb, var(--accent) 18%, var(--bg-soft)),
+        color-mix(in srgb, var(--bg) 40%, var(--accent)));
+      opacity: 0.75;
+    }
+    .prop--curtain-l { left: calc(50% - 22%); border-radius: 0 0 40% 0; }
+    .prop--curtain-r { right: calc(50% - 22%); left: auto; border-radius: 0 0 0 40%; }
+    .prop--seat {
+      width: 42%;
+      height: 12%;
+      left: 50%;
+      bottom: 30%;
+      transform: translateX(-50%);
+      background: color-mix(in srgb, var(--bg-soft) 80%, var(--border));
+      border: 1px solid var(--border);
+      border-radius: 2px;
+    }
+    .prop--stars {
+      width: 36%;
+      height: 48%;
+      left: 50%;
+      top: 12%;
+      transform: translateX(-50%);
+      background-image:
+        radial-gradient(1px 1px at 20% 30%, color-mix(in srgb, var(--fg) 55%, transparent), transparent),
+        radial-gradient(1px 1px at 70% 22%, color-mix(in srgb, var(--fg) 40%, transparent), transparent),
+        radial-gradient(1.5px 1.5px at 55% 48%, color-mix(in srgb, var(--gold) 50%, transparent), transparent),
+        radial-gradient(1px 1px at 35% 60%, color-mix(in srgb, var(--fg) 35%, transparent), transparent),
+        radial-gradient(1px 1px at 82% 55%, color-mix(in srgb, var(--fg) 45%, transparent), transparent);
+      opacity: 0.7;
+    }
+
+    .prop--arch {
+      width: 32%;
+      height: 55%;
+      left: 50%;
+      bottom: 38%;
+      transform: translateX(-50%);
+      border: 1px solid var(--border-soft);
+      border-bottom: 0;
+      border-radius: 999px 999px 0 0;
+      background:
+        radial-gradient(ellipse 80% 70% at 50% 80%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
+        linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--accent) 8%, var(--bg)) 100%);
+      box-shadow: inset 0 -20px 40px color-mix(in srgb, var(--bg) 40%, transparent);
+    }
+    .prop--threshold-line {
+      left: 20%;
+      right: 20%;
+      bottom: 36%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--gold) 40%, var(--border)), transparent);
+    }
+    .prop--lamp {
+      width: 10%;
+      height: 18%;
+      right: 14%;
+      bottom: 38%;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 20%, var(--bg-soft)), var(--bg));
+      border: 1px solid var(--border);
+      border-radius: 50% 50% 4px 4px / 30% 30% 4px 4px;
+      box-shadow: 0 0 24px 6px color-mix(in srgb, var(--gold) 12%, transparent);
+    }
+
+    /* Hotspots */
+    .hotspot {
+      position: absolute;
+      z-index: 2;
+      width: 44px;
+      height: 44px;
+      margin: -22px 0 0 -22px;
+      border-radius: 50%;
+      border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition:
+        background var(--dur) var(--ease-out),
+        border-color var(--dur) var(--ease-out),
+        transform var(--dur) var(--ease-out),
+        box-shadow var(--dur) var(--ease-out);
+      box-shadow: 0 0 0 0 transparent;
+    }
+    .hotspot::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--accent) 85%, var(--fg));
+      opacity: 0.9;
+    }
+    .hotspot:hover,
+    .hotspot:focus-visible {
+      background: color-mix(in srgb, var(--accent) 22%, transparent);
+      border-color: color-mix(in srgb, var(--accent) 65%, var(--border-soft));
+      box-shadow: 0 0 20px 2px color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+    .hotspot.is-found {
+      border-color: color-mix(in srgb, var(--gold) 40%, var(--border));
+      background: color-mix(in srgb, var(--gold) 10%, transparent);
+    }
+    .hotspot.is-found::after {
+      background: color-mix(in srgb, var(--gold) 80%, var(--fg));
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hotspot:not(.is-found)::after {
+        animation: hotspot-breathe 4.5s var(--ease-out) infinite;
+      }
+      @keyframes hotspot-breathe {
+        0%, 100% { opacity: 0.55; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.15); }
+      }
+    }
+
+    .room-hint {
+      font-size: 0.8125rem;
+      color: var(--text-tertiary);
+      letter-spacing: 0.02em;
+      text-align: center;
+    }
+
+    /* Navigation between rooms */
+    .room-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      justify-content: center;
+      padding-top: var(--space-2);
+    }
+    .room-nav__label {
+      width: 100%;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: var(--space-1);
+    }
+    .room-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: 40px;
+      padding: 0 var(--space-4);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 80%, transparent);
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
+    }
+    .room-link:hover {
+      color: var(--fg);
+      border-color: var(--border-soft);
+      background: var(--bg-soft);
+    }
+    .room-link[aria-current="true"] {
+      color: var(--fg);
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+      background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+    }
+    .room-link svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.7;
+    }
+
+    /* Memory / detail sheet */
+    .memory {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: var(--space-4);
+      background: color-mix(in srgb, var(--bg) 55%, transparent);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-slow) var(--ease-out);
+    }
+    .memory.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .memory__sheet {
+      width: min(100%, 480px);
+      max-height: min(70dvh, 520px);
+      overflow: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: var(--space-6);
+      transform: translateY(12px);
+      transition: transform var(--dur-ceremonial) var(--ease-out);
+      box-shadow: 0 -12px 48px color-mix(in srgb, var(--bg) 60%, transparent);
+    }
+    .memory.is-open .memory__sheet { transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .memory__sheet { transform: none; }
+    }
+    .memory__kicker {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: var(--space-3);
+    }
+    .memory__title {
+      font-size: 1.375rem;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-4);
+    }
+    .memory__body {
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      color: var(--fg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+    .memory__body p { color: var(--muted); }
+    .memory__body em {
+      font-style: italic;
+      color: var(--fg);
+      font-weight: 500;
+    }
+    .memory__note {
+      margin-top: var(--space-5);
+      padding-top: var(--space-4);
+      border-top: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: var(--text-tertiary);
+      font-family: var(--font-body);
+    }
+    .memory__close {
+      margin-top: var(--space-6);
+      width: 100%;
+    }
+
+    /* Ambient bar */
+    .ambient-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2) var(--space-3);
+      padding: var(--space-3) var(--space-5);
+      border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    body.is-inside .ambient-bar { display: flex; }
+    .ambient-bar__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-tertiary);
+      flex-shrink: 0;
+    }
+    body.is-audio-live:not(.is-muted) .ambient-bar__dot { background: var(--accent); }
+    .ambient-bar__status {
+      font-size: 0.8125rem;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+      flex: 1 1 140px;
+      min-width: 0;
+    }
+    .ambient-layers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      align-items: center;
+    }
+    .layer-btn {
+      min-height: 36px;
+      padding: 0 var(--space-3);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
+    }
+    .layer-btn:hover {
+      color: var(--fg);
+      border-color: var(--border-soft);
+      background: var(--bg-soft);
+    }
+    .layer-btn[aria-pressed="true"] {
+      color: var(--fg);
+      border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+      background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+    }
+
+    /* Footer (gate only) */
+    .site-footer {
+      border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+      padding: var(--space-6) 0;
+      margin-top: auto;
+    }
+    body.is-inside .site-footer { display: none; }
+    .site-footer__inner {
+      width: min(100% - 2 * var(--space-5), 960px);
+      margin-inline: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+    .site-footer__brand {
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+    .site-footer__meta {
+      font-size: 0.75rem;
+      color: var(--text-tertiary);
+      letter-spacing: 0.02em;
+      margin-top: var(--space-1);
+    }
+    .site-footer__nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+    .site-footer__nav a {
+      font-size: 0.875rem;
+      color: var(--muted);
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .site-footer__nav a:hover { color: var(--fg); }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atmosphere__haze"></div>
+    <div class="atmosphere__vignette"></div>
+    <div class="atmosphere__grain"></div>
+  </div>
+
+  <div class="site">
+    <header class="site-header">
+      <div class="site-header__inner">
+        <div class="header-left">
+          <a class="exit-link" href="soft-abyss-homepage.html" id="exit-link" title="Return to the sanctuary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+            <span id="exit-label">Sanctuary</span>
+          </a>
+          <span class="header-room-id" id="header-room-id" aria-hidden="true">House</span>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="header-mute" aria-pressed="true" aria-label="Ambient sound is muted. Activate to unmute." title="Mute">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+              <path class="mute-slash" d="M23 9l-6 6M17 9l6 6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="stage" data-od-id="house-stage">
+      <!-- GATE -->
+      <section class="panel is-active is-visible" id="panel-gate" data-panel="gate" aria-labelledby="gate-title">
+        <div class="gate">
+          <p class="gate__eyebrow">Experience · Interior</p>
+          <h1 class="gate__title" id="gate-title">The House That Remembers</h1>
+          <p class="gate__subtitle">A single navigable interior. Soft rooms. No clocks. Nothing that chases you.</p>
+
+          <div class="gate__house" aria-hidden="true">
+            <div class="gate__house-inner">
+              <div class="house-sil">
+                <svg viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20 88 L100 28 L180 88 V140 H20 Z" stroke="#3d3a4a" stroke-width="1.25" fill="#141418"/>
+                  <path d="M40 88 L100 42 L160 88" stroke="#8b7aa8" stroke-width="1" opacity="0.55"/>
+                  <rect x="84" y="100" width="32" height="40" stroke="#3d3a4a" stroke-width="1.25" fill="#0c0c0f"/>
+                  <circle cx="108" cy="120" r="1.5" fill="#c9a66b" opacity="0.7"/>
+                  <rect x="48" y="96" width="22" height="18" stroke="#3d3a4a" stroke-width="1" fill="#0c0c0f"/>
+                  <rect x="130" y="96" width="22" height="18" stroke="#3d3a4a" stroke-width="1" fill="#0c0c0f"/>
+                  <line x1="59" y1="96" x2="59" y2="114" stroke="#2a2833"/>
+                  <line x1="48" y1="105" x2="70" y2="105" stroke="#2a2833"/>
+                  <line x1="141" y1="96" x2="141" y2="114" stroke="#2a2833"/>
+                  <line x1="130" y1="105" x2="152" y2="105" stroke="#2a2833"/>
+                  <path d="M118 52 L132 62 V78 H118 Z" stroke="#c9a66b" stroke-width="1" opacity="0.45" fill="none"/>
+                  <ellipse cx="100" cy="148" rx="72" ry="4" fill="#2a2833" opacity="0.5"/>
+                </svg>
+              </div>
+              <div class="house-label">
+                <span class="house-label__id">Sanctuary · Interior 01</span>
+                <span class="house-label__title">The House That Remembers</span>
+                <span class="house-label__meta">Hill House hush · soft Halloween warmth · no timers</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="session-notes" role="region" aria-label="Session notes for neurodivergent visitors">
+            <p class="session-notes__title">Before you enter</p>
+            <div class="session-chips">
+              <span class="chip chip--gold">Exploratory · unhurried</span>
+              <span class="chip">Low stimulation</span>
+              <span class="chip">Optional ambient layers</span>
+            </div>
+            <p>There is no fixed length, no score, and nothing that punishes leaving mid-way. Move between rooms when you wish. Details open only when you ask them to.</p>
+            <ul class="session-list">
+              <li>Motion is slow and ceremonial; reduced-motion is fully honored</li>
+              <li>Ambient layers never autoplay — invite them only if you want them</li>
+              <li>Mute stays within reach; exit returns you to the sanctuary</li>
+              <li>No jump scares, no pressure language, no countdown</li>
+            </ul>
+          </div>
+
+          <div class="gate__actions">
+            <button type="button" class="btn btn--primary" id="btn-enter" data-od-id="enter-house">Step inside</button>
+            <a class="btn btn--ghost" href="soft-abyss-homepage.html">Back to sanctuary</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOUSE -->
+      <section class="panel" id="panel-house" data-panel="house" hidden aria-live="polite">
+        <div class="house-frame" id="house-root">
+          <!-- filled by script -->
+        </div>
+      </section>
+    </main>
+
+    <div class="ambient-bar" id="ambient-bar" role="region" aria-label="Optional ambient layers">
+      <span class="ambient-bar__dot" aria-hidden="true"></span>
+      <span class="ambient-bar__status" id="ambient-status">The house is quiet until you invite sound.</span>
+      <div class="ambient-layers" role="group" aria-label="Ambient layers">
+        <button type="button" class="layer-btn" id="layer-breath" data-layer="breath" aria-pressed="false">House breath</button>
+        <button type="button" class="layer-btn" id="layer-weather" data-layer="weather" aria-pressed="false">Soft weather</button>
+        <button type="button" class="layer-btn" id="layer-hearth" data-layer="hearth" aria-pressed="false">Hearth</button>
+      </div>
+      <button type="button" class="icon-btn" id="bar-mute" aria-pressed="true" aria-label="Ambient sound is muted. Activate to unmute." title="Mute">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+          <path class="mute-slash" d="M23 9l-6 6M17 9l6 6"/>
+        </svg>
+      </button>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div>
+          <div class="site-footer__brand">The Soft Abyss</div>
+          <p class="site-footer__meta">Keep the lights low · /house</p>
+        </div>
+        <nav class="site-footer__nav" aria-label="Related">
+          <a href="soft-abyss-homepage.html">Sanctuary</a>
+          <a href="soft-abyss-tape-07.html">Tape 07</a>
+          <a href="soft-abyss-mixer.html">Mixer</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Memory sheet -->
+  <div class="memory" id="memory" role="dialog" aria-modal="true" aria-labelledby="memory-title" hidden>
+    <div class="memory__sheet" role="document">
+      <p class="memory__kicker" id="memory-kicker">Memory</p>
+      <h2 class="memory__title" id="memory-title">—</h2>
+      <div class="memory__body" id="memory-body"></div>
+      <p class="memory__note" id="memory-note"></p>
+      <button type="button" class="btn btn--subtle memory__close" id="memory-close">Close gently</button>
+    </div>
+  </div>
+
+  <div class="sr-only" id="announce" aria-live="polite"></div>
+
+  <script>
+(function () {
+  "use strict";
+
+  var prefersReduced =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Content: rooms & details ---------- */
+  var ROOMS = {
+    foyer: {
+      id: "foyer",
+      name: "Foyer",
+      kicker: "First breath",
+      lede: "The air keeps the shape of arrivals. Nothing hurries you past the threshold.",
+      links: ["hall", "sitting"],
+      props: "foyer",
+      hotspots: [
+        { id: "hooks", label: "Coat hooks", x: "78%", y: "32%", memory: "hooks" },
+        { id: "console", label: "Side table", x: "36%", y: "58%", memory: "letter" },
+        { id: "door", label: "Front door", x: "15%", y: "52%", memory: "door" }
+      ]
+    },
+    hall: {
+      id: "hall",
+      name: "Hall",
+      kicker: "The long quiet",
+      lede: "The runner knows every soft footfall. Portraits watch without insisting.",
+      links: ["foyer", "window", "threshold"],
+      props: "hall",
+      hotspots: [
+        { id: "portrait", label: "Portrait", x: "50%", y: "36%", memory: "portrait" },
+        { id: "sconce", label: "Sconce", x: "34%", y: "30%", memory: "sconce" },
+        { id: "floorboard", label: "Floorboard", x: "50%", y: "78%", memory: "board" }
+      ]
+    },
+    sitting: {
+      id: "sitting",
+      name: "Sitting room",
+      kicker: "Warmth without demand",
+      lede: "A hearth that remembers company. An armchair that does not require conversation.",
+      links: ["foyer", "window"],
+      props: "sitting",
+      hotspots: [
+        { id: "hearth", label: "Hearth", x: "24%", y: "55%", memory: "hearth" },
+        { id: "chair", label: "Armchair", x: "78%", y: "58%", memory: "chair" },
+        { id: "book", label: "Book on the table", x: "62%", y: "62%", memory: "book" }
+      ]
+    },
+    window: {
+      id: "window",
+      name: "Window seat",
+      kicker: "Outside, almost",
+      lede: "Night holds its distance. The glass is kind enough to blur the sharper stars.",
+      links: ["hall", "sitting", "threshold"],
+      props: "window",
+      hotspots: [
+        { id: "pane", label: "Window glass", x: "50%", y: "38%", memory: "pane" },
+        { id: "curtain", label: "Curtain", x: "30%", y: "42%", memory: "curtain" },
+        { id: "seat", label: "Window seat", x: "50%", y: "72%", memory: "seat" }
+      ]
+    },
+    threshold: {
+      id: "threshold",
+      name: "Threshold",
+      kicker: "Neither room nor night",
+      lede: "An arch that does not force a decision. You may stand here as long as the house allows — which is always.",
+      links: ["hall", "window", "foyer"],
+      props: "threshold",
+      hotspots: [
+        { id: "arch", label: "Archway", x: "50%", y: "48%", memory: "arch" },
+        { id: "lamp", label: "Low lamp", x: "82%", y: "62%", memory: "lamp" },
+        { id: "line", label: "Threshold line", x: "50%", y: "72%", memory: "line" }
+      ]
+    }
+  };
+
+  var MEMORIES = {
+    hooks: {
+      kicker: "Detail · Foyer",
+      title: "The hooks that keep their shape",
+      body: [
+        "Three brass hooks, slightly uneven. One always empty. One holding a scarf that is not quite yours.",
+        "The house does not invent owners. It only preserves the gesture of hanging something up after a long walk home."
+      ],
+      note: "Atmosphere note: metal cool to the imagined touch; no rattle, no slam."
+    },
+    letter: {
+      kicker: "Memory fragment · Foyer",
+      title: "A letter addressed to the house",
+      body: [
+        "The envelope is soft at the corners. The hand is careful, slightly old-fashioned.",
+        "<em>For the rooms that listened when no one else could.</em>",
+        "It has never been opened. Opening it would not be required. Some letters are furniture."
+      ],
+      note: "You may leave it where it is. The house keeps its mail without urgency."
+    },
+    door: {
+      kicker: "Detail · Foyer",
+      title: "The door that remembers weather",
+      body: [
+        "Paint has been sanded and re-sanded into patience. A draft lives under it like a polite cat.",
+        "From this side, outside is a rumor: damp leaves, distant traffic that might be wind."
+      ],
+      note: "Nothing knocks. Nothing waits on the step unless you wish it to."
+    },
+    portrait: {
+      kicker: "Memory fragment · Hall",
+      title: "A face the house invented kindly",
+      body: [
+        "The portrait is not of anyone you know. It is of the idea of being known gently.",
+        "Eyes that do not follow. A mouth that almost smiles, as if interrupted mid-kindness."
+      ],
+      note: "Literary note: likeness without surveillance. Soft horror of recognition, never of threat."
+    },
+    sconce: {
+      kicker: "Detail · Hall",
+      title: "Light that does not perform",
+      body: [
+        "A low amber that refuses spectacle. It is enough to find the next step and not enough to demand a stage."
+      ],
+      note: "If you prefer darker rooms, look away — the light will not chase your eyes."
+    },
+    board: {
+      kicker: "Memory fragment · Hall",
+      title: "The board that still softens",
+      body: [
+        "One floorboard has learned a quieter note. It answers weight with a sigh rather than a creak.",
+        "Someone long ago sanded it smooth with an apology that never needed words."
+      ],
+      note: "No jump. No sudden sound. Only the suggestion of wood remembering feet."
+    },
+    hearth: {
+      kicker: "Detail · Sitting room",
+      title: "A fire that keeps company",
+      body: [
+        "The hearth is not roaring. It is a held orange thought — warmth without spectacle.",
+        "You may sit without earning the chair. The house does not grade your rest."
+      ],
+      note: "Optional ambient: Hearth layer. Always user-invited."
+    },
+    chair: {
+      kicker: "Memory fragment · Sitting room",
+      title: "The armchair of unfinished sentences",
+      body: [
+        "Cushions shaped by people who almost said something important and then chose kindness instead.",
+        "The fabric holds lavender and old paper and the faint sugar of night tea."
+      ],
+      note: "Cozy-cosmic tension: domestic comfort under a slightly larger quiet."
+    },
+    book: {
+      kicker: "Literary moment · Sitting room",
+      title: "A book left mid-page",
+      body: [
+        "The page is marked with a ribbon the color of weak tea.",
+        "<em>…and the house, which had always been listening, finally had something worth keeping.</em>",
+        "You do not need to finish it. The sentence will wait."
+      ],
+      note: "Gold is for literary moments only — never for pressure."
+    },
+    pane: {
+      kicker: "Detail · Window",
+      title: "Glass that blurs the sharper stars",
+      body: [
+        "Night presses softly against the panes. The sky is not empty; it is simply far.",
+        "A single star refuses to be dramatic. It stays small on purpose."
+      ],
+      note: "Outside remains optional. You are not required to look long."
+    },
+    curtain: {
+      kicker: "Memory fragment · Window",
+      title: "Curtains that know privacy",
+      body: [
+        "Heavy enough to dim the world. Light enough that air still moves.",
+        "They remember being drawn for naps, for storms, for soft endings of difficult days."
+      ],
+      note: "You may leave them as they are. The house does not stage a reveal."
+    },
+    seat: {
+      kicker: "Detail · Window",
+      title: "The seat that faces almost-night",
+      body: [
+        "Wide enough for knees and a book. Close enough to the glass to fog it with breath if you lean in.",
+        "This is a good place to not decide anything yet."
+      ],
+      note: "Exploratory · unhurried. No fixed length."
+    },
+    arch: {
+      kicker: "Memory fragment · Threshold",
+      title: "The arch that does not force a choice",
+      body: [
+        "Beyond: a darker suggestion of corridor, or garden, or simply more house.",
+        "The house is not a maze. It is a sentence with room for breath."
+      ],
+      note: "Gentle dread only — liminal, never punitive."
+    },
+    lamp: {
+      kicker: "Detail · Threshold",
+      title: "A lamp for standing still",
+      body: [
+        "Its pool of light is small and honest. Standing in it does not mean you are late for anything."
+      ],
+      note: "Keep the lights low. That is the whole rule."
+    },
+    line: {
+      kicker: "Literary moment · Threshold",
+      title: "Where one room becomes another",
+      body: [
+        "A thin seam in the floor. Not a border — a courtesy.",
+        "<em>You were never locked out of yourself. Only waiting for a quieter door.</em>"
+      ],
+      note: "When you leave, leave quietly. The house will keep your place."
+    }
+  };
+
+  var ROOM_ORDER = ["foyer", "hall", "sitting", "window", "threshold"];
+
+  var state = {
+    room: null,
+    found: {},
+    muted: true,
+    layers: { breath: false, weather: false, hearth: false },
+    lastFocus: null
+  };
+
+  var el = {
+    panelGate: document.getElementById("panel-gate"),
+    panelHouse: document.getElementById("panel-house"),
+    houseRoot: document.getElementById("house-root"),
+    headerRoom: document.getElementById("header-room-id"),
+    exitLabel: document.getElementById("exit-label"),
+    btnEnter: document.getElementById("btn-enter"),
+    ambientStatus: document.getElementById("ambient-status"),
+    headerMute: document.getElementById("header-mute"),
+    barMute: document.getElementById("bar-mute"),
+    memory: document.getElementById("memory"),
+    memoryKicker: document.getElementById("memory-kicker"),
+    memoryTitle: document.getElementById("memory-title"),
+    memoryBody: document.getElementById("memory-body"),
+    memoryNote: document.getElementById("memory-note"),
+    memoryClose: document.getElementById("memory-close"),
+    announce: document.getElementById("announce"),
+    layerBtns: {
+      breath: document.getElementById("layer-breath"),
+      weather: document.getElementById("layer-weather"),
+      hearth: document.getElementById("layer-hearth")
+    }
+  };
+
+  /* ---------- Audio (user-initiated layers) ---------- */
+  var audioCtx = null;
+  var masterGain = null;
+  var layerGains = {};
+  var layerBuilt = false;
+
+  function rampGain(g, value, seconds) {
+    if (!g || !audioCtx) return;
+    var now = audioCtx.currentTime;
+    var t = prefersReduced ? 0.05 : (seconds || 0.65);
+    g.gain.cancelScheduledValues(now);
+    g.gain.setValueAtTime(g.gain.value, now);
+    g.gain.linearRampToValueAtTime(value, now + t);
+  }
+
+  function makeNoiseBuffer() {
+    var bufferSize = 2 * audioCtx.sampleRate;
+    var noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    var data = noiseBuffer.getChannelData(0);
+    for (var i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * 0.35;
+    }
+    return noiseBuffer;
+  }
+
+  function ensureAudio() {
+    if (audioCtx && layerBuilt) return true;
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return false;
+    if (!audioCtx) {
+      audioCtx = new Ctx();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0;
+      masterGain.connect(audioCtx.destination);
+    }
+
+    if (!layerBuilt) {
+      /* Breath: low dual sine */
+      var breathGain = audioCtx.createGain();
+      breathGain.gain.value = 0;
+      breathGain.connect(masterGain);
+      var o1 = audioCtx.createOscillator();
+      o1.type = "sine";
+      o1.frequency.value = 46;
+      var o1g = audioCtx.createGain();
+      o1g.gain.value = 0.35;
+      var o2 = audioCtx.createOscillator();
+      o2.type = "sine";
+      o2.frequency.value = 69;
+      var o2g = audioCtx.createGain();
+      o2g.gain.value = 0.12;
+      o1.connect(o1g);
+      o2.connect(o2g);
+      o1g.connect(breathGain);
+      o2g.connect(breathGain);
+      o1.start();
+      o2.start();
+      layerGains.breath = breathGain;
+
+      /* Weather: filtered noise */
+      var weatherGain = audioCtx.createGain();
+      weatherGain.gain.value = 0;
+      weatherGain.connect(masterGain);
+      var noise = audioCtx.createBufferSource();
+      noise.buffer = makeNoiseBuffer();
+      noise.loop = true;
+      var nf = audioCtx.createBiquadFilter();
+      nf.type = "bandpass";
+      nf.frequency.value = 680;
+      nf.Q.value = 0.6;
+      var ng = audioCtx.createGain();
+      ng.gain.value = 0.22;
+      noise.connect(nf);
+      nf.connect(ng);
+      ng.connect(weatherGain);
+      noise.start();
+      layerGains.weather = weatherGain;
+
+      /* Hearth: low crackle-ish noise + soft tone */
+      var hearthGain = audioCtx.createGain();
+      hearthGain.gain.value = 0;
+      hearthGain.connect(masterGain);
+      var hn = audioCtx.createBufferSource();
+      hn.buffer = makeNoiseBuffer();
+      hn.loop = true;
+      var hf = audioCtx.createBiquadFilter();
+      hf.type = "lowpass";
+      hf.frequency.value = 420;
+      var hng = audioCtx.createGain();
+      hng.gain.value = 0.18;
+      var ho = audioCtx.createOscillator();
+      ho.type = "triangle";
+      ho.frequency.value = 88;
+      var hog = audioCtx.createGain();
+      hog.gain.value = 0.08;
+      hn.connect(hf);
+      hf.connect(hng);
+      hng.connect(hearthGain);
+      ho.connect(hog);
+      hog.connect(hearthGain);
+      hn.start();
+      ho.start();
+      layerGains.hearth = hearthGain;
+
+      layerBuilt = true;
+    }
+    return true;
+  }
+
+  function anyLayerOn() {
+    return state.layers.breath || state.layers.weather || state.layers.hearth;
+  }
+
+  function applyAudio() {
+    var live = anyLayerOn();
+    if (masterGain) {
+      var level = live && !state.muted ? 0.32 : 0;
+      rampGain(masterGain, level, 0.7);
+    }
+    Object.keys(layerGains).forEach(function (key) {
+      var on = state.layers[key] && !state.muted;
+      rampGain(layerGains[key], on ? 1 : 0, 0.55);
+    });
+    document.body.classList.toggle("is-audio-live", live);
+    document.body.classList.toggle("is-muted", state.muted);
+    updateAmbientUI();
+  }
+
+  function updateAmbientUI() {
+    var live = anyLayerOn();
+    if (el.ambientStatus) {
+      if (!live) {
+        el.ambientStatus.textContent = "The house is quiet until you invite sound.";
+      } else if (state.muted) {
+        el.ambientStatus.textContent = "Layers ready · room is muted.";
+      } else {
+        var parts = [];
+        if (state.layers.breath) parts.push("breath");
+        if (state.layers.weather) parts.push("weather");
+        if (state.layers.hearth) parts.push("hearth");
+        el.ambientStatus.textContent = "Soft ambient · " + parts.join(" · ") + " · nothing sharp.";
+      }
+    }
+    Object.keys(el.layerBtns).forEach(function (key) {
+      var btn = el.layerBtns[key];
+      if (!btn) return;
+      btn.setAttribute("aria-pressed", state.layers[key] ? "true" : "false");
+    });
+    var muteLabel = state.muted
+      ? "Ambient sound is muted. Activate to unmute."
+      : "Ambient sound is on. Activate to mute.";
+    [el.headerMute, el.barMute].forEach(function (btn) {
+      if (!btn) return;
+      btn.setAttribute("aria-pressed", state.muted ? "true" : "false");
+      btn.setAttribute("aria-label", muteLabel);
+    });
+  }
+
+  function toggleLayer(id) {
+    if (!state.layers[id]) {
+      if (!ensureAudio()) {
+        if (el.ambientStatus) el.ambientStatus.textContent = "Audio unavailable in this browser.";
+        return;
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      state.layers[id] = true;
+      state.muted = false;
+    } else {
+      state.layers[id] = false;
+    }
+    applyAudio();
+  }
+
+  function setMuted(m) {
+    state.muted = m;
+    if (!state.muted && anyLayerOn() && audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+    applyAudio();
+  }
+
+  function toggleMute() {
+    if (!anyLayerOn()) {
+      /* Nothing playing — unmute alone stays silent; still flip pressed state for clarity */
+      state.muted = !state.muted;
+      updateAmbientUI();
+      return;
+    }
+    setMuted(!state.muted);
+  }
+
+  /* ---------- Rendering ---------- */
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatLine(html) {
+    return html
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/&lt;em&gt;/g, "<em>")
+      .replace(/&lt;\/em&gt;/g, "</em>");
+  }
+
+  function renderProps(kind) {
+    var html = '<div class="room-art" aria-hidden="true">';
+    html += '<div class="room-art__wall"></div>';
+    html += '<div class="room-art__floor"></div>';
+    html += '<div class="room-art__baseboard"></div>';
+
+    if (kind === "foyer") {
+      html += '<div class="prop prop--door"></div>';
+      html += '<div class="prop prop--console"></div>';
+      html += '<div class="prop prop--hooks"></div>';
+      html += '<div class="prop prop--lamp" style="right:auto;left:52%;bottom:38%;width:8%;height:14%;opacity:0.85"></div>';
+    } else if (kind === "hall") {
+      html += '<div class="prop prop--runner"></div>';
+      html += '<div class="prop prop--portrait prop--portrait-a"></div>';
+      html += '<div class="prop prop--portrait prop--portrait-b"></div>';
+      html += '<div class="prop prop--portrait prop--portrait-c"></div>';
+      html += '<div class="prop prop--sconce prop--sconce-l"></div>';
+      html += '<div class="prop prop--sconce prop--sconce-r"></div>';
+    } else if (kind === "sitting") {
+      html += '<div class="prop prop--hearth"></div>';
+      html += '<div class="prop prop--chair"></div>';
+      html += '<div class="prop prop--booktable"></div>';
+    } else if (kind === "window") {
+      html += '<div class="prop prop--windowframe"></div>';
+      html += '<div class="prop prop--stars"></div>';
+      html += '<div class="prop prop--curtain-l"></div>';
+      html += '<div class="prop prop--curtain-r"></div>';
+      html += '<div class="prop prop--seat"></div>';
+    } else if (kind === "threshold") {
+      html += '<div class="prop prop--arch"></div>';
+      html += '<div class="prop prop--threshold-line"></div>';
+      html += '<div class="prop prop--lamp"></div>';
+    }
+
+    html += "</div>";
+    return html;
+  }
+
+  function renderRoom(roomId) {
+    var room = ROOMS[roomId];
+    if (!room) return;
+
+    state.room = roomId;
+    document.body.setAttribute("data-room", roomId);
+    document.body.classList.add("is-inside");
+
+    if (el.headerRoom) el.headerRoom.textContent = room.name;
+    if (el.exitLabel) el.exitLabel.textContent = "Leave quietly";
+
+    var html = "";
+    html += '<div class="room-intro">';
+    html += '<p class="room-intro__kicker">' + escapeHtml(room.kicker) + "</p>";
+    html += '<h2 class="room-intro__title" id="room-title">' + escapeHtml(room.name) + "</h2>";
+    html += '<p class="room-intro__lede">' + escapeHtml(room.lede) + "</p>";
+    html += "</div>";
+
+    html += '<div class="room-stage" id="room-stage" role="img" aria-label="' + escapeHtml(room.name) + ' interior with clickable details">';
+    html += renderProps(room.props);
+
+    room.hotspots.forEach(function (h) {
+      var found = !!state.found[h.memory];
+      html +=
+        '<button type="button" class="hotspot' +
+        (found ? " is-found" : "") +
+        '" style="left:' +
+        h.x +
+        ";top:" +
+        h.y +
+        '" data-memory="' +
+        escapeHtml(h.memory) +
+        '" aria-label="' +
+        escapeHtml(h.label) +
+        (found ? " (visited)" : "") +
+        '"></button>';
+    });
+    html += "</div>";
+
+    html += '<p class="room-hint">Touch a soft light to open a detail. Nothing jumps. Nothing times out.</p>';
+
+    /* Quiet room list — not a map game; all rooms always available */
+    html += '<nav class="room-nav" aria-label="Move through the house">';
+    html += '<p class="room-nav__label">Move gently</p>';
+    ROOM_ORDER.forEach(function (id) {
+      var r = ROOMS[id];
+      var current = id === roomId;
+      var adjacent = room.links.indexOf(id) !== -1;
+      html +=
+        '<button type="button" class="room-link" data-room="' +
+        escapeHtml(id) +
+        '"' +
+        (current ? ' aria-current="true"' : "") +
+        (adjacent && !current ? ' data-adjacent="true"' : "") +
+        ">" +
+        (adjacent && !current
+          ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+          : "") +
+        escapeHtml(r.name) +
+        "</button>";
+    });
+    html += "</nav>";
+
+    el.houseRoot.innerHTML = html;
+
+    el.houseRoot.querySelectorAll(".hotspot").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        openMemory(btn.getAttribute("data-memory"), btn);
+      });
+    });
+    el.houseRoot.querySelectorAll("[data-room]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-room");
+        if (id && id !== state.room) goToRoom(id);
+      });
+    });
+
+    window.setTimeout(function () {
+      var title = document.getElementById("room-title");
+      if (title) {
+        title.setAttribute("tabindex", "-1");
+        try {
+          title.focus({ preventScroll: true });
+        } catch (e) {
+          title.focus();
+        }
+      }
+      if (el.announce) {
+        el.announce.textContent = "You are in the " + room.name + ".";
+      }
+    }, prefersReduced ? 0 : 90);
+
+    try {
+      var hash = "#/" + roomId;
+      if (window.location.hash !== hash) {
+        history.replaceState(null, "", hash);
+      }
+    } catch (e) { /* ignore */ }
+  }
+
+  function openMemory(id, sourceBtn) {
+    var mem = MEMORIES[id];
+    if (!mem) return;
+
+    state.found[id] = true;
+    state.lastFocus = sourceBtn || document.activeElement;
+
+    if (sourceBtn) sourceBtn.classList.add("is-found");
+
+    el.memoryKicker.textContent = mem.kicker;
+    el.memoryTitle.textContent = mem.title;
+    el.memoryBody.innerHTML = (mem.body || [])
+      .map(function (line) {
+        return "<p>" + formatLine(line) + "</p>";
+      })
+      .join("");
+    el.memoryNote.textContent = mem.note || "";
+
+    el.memory.hidden = false;
+    /* force reflow for transition */
+    void el.memory.offsetWidth;
+    el.memory.classList.add("is-open");
+
+    window.setTimeout(function () {
+      if (el.memoryClose) {
+        try {
+          el.memoryClose.focus({ preventScroll: true });
+        } catch (e) {
+          el.memoryClose.focus();
+        }
+      }
+      if (el.announce) el.announce.textContent = "Opened: " + mem.title;
+    }, prefersReduced ? 0 : 60);
+  }
+
+  function closeMemory() {
+    el.memory.classList.remove("is-open");
+    var restore = state.lastFocus;
+    window.setTimeout(
+      function () {
+        el.memory.hidden = true;
+        if (restore && restore.focus) {
+          try {
+            restore.focus({ preventScroll: true });
+          } catch (e) {
+            restore.focus();
+          }
+        }
+        /* refresh found state on hotspots without full re-render if possible */
+        if (state.room) {
+          el.houseRoot.querySelectorAll(".hotspot").forEach(function (btn) {
+            var mid = btn.getAttribute("data-memory");
+            if (mid && state.found[mid]) {
+              btn.classList.add("is-found");
+              var label = btn.getAttribute("aria-label") || "";
+              if (label.indexOf("visited") === -1) {
+                btn.setAttribute("aria-label", label + " (visited)");
+              }
+            }
+          });
+        }
+      },
+      prefersReduced ? 0 : 320
+    );
+  }
+
+  function showPanel(which) {
+    if (which === "gate") {
+      document.body.classList.remove("is-inside");
+      document.body.removeAttribute("data-room");
+      if (el.exitLabel) el.exitLabel.textContent = "Sanctuary";
+      if (el.headerRoom) el.headerRoom.textContent = "House";
+      el.panelHouse.classList.remove("is-active", "is-visible");
+      el.panelHouse.hidden = true;
+      el.panelGate.hidden = false;
+      el.panelGate.classList.add("is-active", "is-visible");
+      try {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      } catch (e) { /* ignore */ }
+    } else {
+      el.panelGate.classList.remove("is-active", "is-visible");
+      el.panelGate.hidden = true;
+      el.panelHouse.hidden = false;
+      el.panelHouse.classList.add("is-active", "is-visible");
+      document.body.classList.add("is-inside");
+    }
+  }
+
+  function goToRoom(roomId) {
+    if (!ROOMS[roomId]) return;
+    showPanel("house");
+    renderRoom(roomId);
+    if (prefersReduced) {
+      window.scrollTo(0, 0);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  function enterHouse() {
+    goToRoom("foyer");
+  }
+
+  /* ---------- Events ---------- */
+  if (el.btnEnter) el.btnEnter.addEventListener("click", enterHouse);
+
+  Object.keys(el.layerBtns).forEach(function (key) {
+    var btn = el.layerBtns[key];
+    if (btn) {
+      btn.addEventListener("click", function () {
+        toggleLayer(key);
+      });
+    }
+  });
+
+  if (el.headerMute) el.headerMute.addEventListener("click", toggleMute);
+  if (el.barMute) el.barMute.addEventListener("click", toggleMute);
+
+  if (el.memoryClose) el.memoryClose.addEventListener("click", closeMemory);
+  if (el.memory) {
+    el.memory.addEventListener("click", function (e) {
+      if (e.target === el.memory) closeMemory();
+    });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && el.memory && !el.memory.hidden) {
+      e.preventDefault();
+      closeMemory();
+    }
+  });
+
+  function bootFromHash() {
+    var h = (window.location.hash || "").replace(/^#\/?/, "");
+    if (h && ROOMS[h]) {
+      goToRoom(h);
+      return;
+    }
+    showPanel("gate");
+    updateAmbientUI();
+  }
+
+  bootFromHash();
+  window.addEventListener("hashchange", function () {
+    var h = (window.location.hash || "").replace(/^#\/?/, "");
+    if (h && ROOMS[h]) goToRoom(h);
+    else if (!h) showPanel("gate");
+  });
+
+  window.addEventListener("pagehide", function () {
+    if (audioCtx && masterGain) {
+      try {
+        rampGain(masterGain, 0, 0.1);
+      } catch (e) { /* ignore */ }
+    }
+  });
+})();
+  </script>
+</body>
+</html>
