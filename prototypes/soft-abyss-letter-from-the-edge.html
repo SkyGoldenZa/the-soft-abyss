@@ -1,0 +1,1550 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0c0c0f" />
+  <meta name="description" content="A Letter from the Edge — a layered interactive literary piece for The Soft Abyss. Contemplative · reader-paced · low stimulation." />
+  <title>A Letter from the Edge · The Soft Abyss</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&display=swap" />
+  <style>
+    :root {
+      --bg: #0c0c0f;
+      --surface: #141418;
+      --bg-soft: #1a1a20;
+      --fg: #e8e4df;
+      --muted: #9a9590;
+      --text-tertiary: #6b6662;
+      --border: #2a2833;
+      --border-soft: #3d3a4a;
+      --accent: #8b7aa8;
+      --gold: #c9a66b;
+      --font-display: "Literata", "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+      --font-body: Inter, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "IBM Plex Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --radius: 8px;
+      --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+      --space-5: 20px; --space-6: 24px; --space-7: 32px; --space-8: 40px;
+      --space-9: 48px; --space-10: 64px; --space-11: 80px; --space-12: 96px;
+      --control-h: 44px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur: 420ms;
+      --dur-slow: 560ms;
+      --dur-ceremonial: 700ms;
+      --max-read: 68ch;
+      --max-page: 720px;
+      --header-h: 56px;
+      --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px color-mix(in srgb, var(--accent) 75%, transparent);
+      --paper: color-mix(in srgb, var(--surface) 88%, #1c1814 12%);
+      --paper-edge: color-mix(in srgb, var(--border) 70%, #3a3228 30%);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--fg);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+    p { margin: 0; }
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+    }
+    :focus { outline: none; }
+    :focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+      border-radius: calc(var(--radius) - 2px);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: var(--space-4);
+      top: var(--space-4);
+      z-index: 100;
+      padding: 0 var(--space-4);
+      min-height: var(--control-h);
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      color: var(--fg);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transform: translateY(-120%);
+      transition: transform var(--dur) var(--ease-out);
+    }
+    .skip-link:focus { transform: none; box-shadow: var(--focus-ring); }
+
+    /* Atmosphere — quieter letter room */
+    .atmosphere {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .atmosphere__haze {
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(ellipse 60% 42% at 50% 6%, color-mix(in srgb, var(--accent) 7%, transparent) 0%, transparent 55%),
+        radial-gradient(ellipse 38% 32% at 82% 78%, color-mix(in srgb, var(--gold) 3%, transparent) 0%, transparent 50%),
+        radial-gradient(ellipse 40% 30% at 12% 70%, color-mix(in srgb, var(--accent) 3.5%, transparent) 0%, transparent 48%);
+      transition: opacity var(--dur-slow) var(--ease-out), background var(--dur-ceremonial) var(--ease-out);
+    }
+    body.is-inside .atmosphere__haze {
+      background:
+        radial-gradient(ellipse 50% 36% at 50% 0%, color-mix(in srgb, var(--accent) 5%, transparent) 0%, transparent 52%),
+        radial-gradient(ellipse 34% 28% at 70% 85%, color-mix(in srgb, var(--gold) 2.5%, transparent) 0%, transparent 48%);
+    }
+    body.is-audio-live .atmosphere__haze {
+      background:
+        radial-gradient(ellipse 55% 40% at 50% 4%, color-mix(in srgb, var(--accent) 8%, transparent) 0%, transparent 55%),
+        radial-gradient(ellipse 36% 30% at 75% 80%, color-mix(in srgb, var(--gold) 3.5%, transparent) 0%, transparent 50%);
+    }
+    .atmosphere__vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 88% 78% at 50% 42%, transparent 28%, color-mix(in srgb, var(--bg) 80%, transparent) 100%);
+    }
+    .atmosphere__grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.048;
+      mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+    body.is-inside .atmosphere__grain { opacity: 0.06; }
+
+    .site {
+      position: relative;
+      z-index: 1;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Minimal chrome while reading */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color var(--dur) var(--ease-out), opacity var(--dur) var(--ease-out);
+    }
+    body.is-inside .site-header {
+      border-bottom-color: color-mix(in srgb, var(--border) 28%, transparent);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+    }
+    .site-header__inner {
+      width: min(100% - 2 * var(--space-5), 960px);
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-width: 0;
+    }
+    .exit-link {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      min-height: var(--control-h);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 0 var(--space-2);
+      border-radius: var(--radius);
+      transition: color var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
+    }
+    .exit-link:hover { color: var(--fg); background: color-mix(in srgb, var(--bg-soft) 70%, transparent); }
+    .exit-link svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .header-letter-id {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-slow) var(--ease-out);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    body.is-inside .header-letter-id { opacity: 1; }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .icon-btn {
+      width: var(--control-h);
+      height: var(--control-h);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      transition: color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
+    }
+    .icon-btn:hover { color: var(--fg); border-color: var(--border-soft); background: var(--bg-soft); }
+    .icon-btn[aria-pressed="true"] {
+      color: var(--fg);
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    }
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .mute-slash { opacity: 1; transition: opacity var(--dur) var(--ease-out); }
+    body.is-audio-live:not(.is-muted) .mute-slash { opacity: 0; }
+
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      width: min(100% - 2 * var(--space-5), var(--max-page));
+      margin-inline: auto;
+      padding-block: var(--space-8) var(--space-10);
+      min-height: calc(100dvh - var(--header-h));
+    }
+    @media (min-width: 640px) {
+      .stage { padding-block: var(--space-10) var(--space-11); }
+    }
+
+    .panel {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      opacity: 0;
+    }
+    .panel.is-active { display: flex; }
+    .panel.is-visible { opacity: 1; }
+    @media (prefers-reduced-motion: no-preference) {
+      .panel.is-active {
+        animation: panel-in var(--dur-ceremonial) var(--ease-out) both;
+      }
+      @keyframes panel-in {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: none; }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .panel.is-active { opacity: 1; }
+    }
+
+    /* Gate */
+    .gate {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 36rem;
+      margin-inline: auto;
+      width: 100%;
+    }
+    .gate__eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: var(--space-5);
+    }
+    .gate__title {
+      font-size: clamp(2rem, 6.5vw, 2.75rem);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: var(--space-3);
+      max-width: 16ch;
+    }
+    .gate__subtitle {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-bottom: var(--space-7);
+      max-width: 34ch;
+    }
+
+    .gate__letter-preview {
+      position: relative;
+      background: var(--paper);
+      border: 1px solid var(--paper-edge);
+      border-radius: var(--radius);
+      padding: var(--space-6) var(--space-5);
+      margin-bottom: var(--space-7);
+      overflow: hidden;
+    }
+    .gate__letter-preview::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, color-mix(in srgb, var(--gold) 4%, transparent) 0%, transparent 28%),
+        radial-gradient(ellipse 80% 50% at 50% 100%, color-mix(in srgb, var(--accent) 5%, transparent), transparent 70%);
+    }
+    .gate__letter-preview::after {
+      content: "";
+      position: absolute;
+      left: var(--space-5);
+      right: var(--space-5);
+      top: var(--space-4);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--gold) 28%, var(--border)), transparent);
+      opacity: 0.7;
+    }
+    .letter-preview-inner { position: relative; z-index: 1; }
+    .letter-preview__seal {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      margin: 0 auto var(--space-4);
+      border: 1px solid color-mix(in srgb, var(--gold) 40%, var(--border));
+      background:
+        radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--gold) 18%, transparent), transparent 55%),
+        color-mix(in srgb, var(--gold) 8%, var(--bg));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .letter-preview__seal span {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: color-mix(in srgb, var(--gold) 85%, var(--fg));
+      letter-spacing: 0.04em;
+    }
+    .letter-preview__date {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: var(--space-3);
+    }
+    .letter-preview__title {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      text-align: center;
+      margin-bottom: var(--space-2);
+    }
+    .letter-preview__meta {
+      font-size: 0.8125rem;
+      color: var(--text-tertiary);
+      line-height: 1.5;
+      text-align: center;
+      max-width: 28ch;
+      margin-inline: auto;
+    }
+
+    .session-notes {
+      background: color-mix(in srgb, var(--surface) 70%, transparent);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-5);
+      margin-bottom: var(--space-7);
+    }
+    .session-notes__title {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: var(--space-4);
+    }
+    .session-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 0 var(--space-3);
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .chip--gold {
+      color: var(--gold);
+      border-color: color-mix(in srgb, var(--gold) 30%, var(--border));
+      background: color-mix(in srgb, var(--gold) 8%, var(--bg));
+    }
+    .session-notes p {
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: var(--max-read);
+    }
+    .session-notes p + p { margin-top: var(--space-3); }
+    .session-list {
+      list-style: none;
+      margin: var(--space-4) 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .session-list li {
+      display: flex;
+      gap: var(--space-3);
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .session-list li::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      margin-top: 0.55em;
+      border-radius: 50%;
+      background: var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    .gate__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      min-height: var(--control-h);
+      padding: 0 var(--space-5);
+      border-radius: var(--radius);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      border: 1px solid transparent;
+      transition: background var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+    }
+    .btn--primary {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+    .btn--primary:hover {
+      background: color-mix(in srgb, var(--accent) 88%, var(--fg));
+      border-color: color-mix(in srgb, var(--accent) 88%, var(--fg));
+      color: var(--bg);
+    }
+    .btn--ghost {
+      background: transparent;
+      color: var(--fg);
+      border-color: var(--border-soft);
+    }
+    .btn--ghost:hover {
+      background: var(--bg-soft);
+      border-color: color-mix(in srgb, var(--border-soft) 70%, var(--fg));
+    }
+    .btn--subtle {
+      background: var(--surface);
+      color: var(--fg);
+      border-color: var(--border);
+    }
+    .btn--subtle:hover {
+      background: var(--bg-soft);
+      border-color: var(--border-soft);
+    }
+    .btn--subtle[aria-pressed="true"] {
+      border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+      background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+    }
+
+    /* Reading surface — archival letter */
+    .letter-shell {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 40rem;
+      margin-inline: auto;
+    }
+
+    .letter-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-5);
+      flex-wrap: wrap;
+    }
+    .letter-progress__meta {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+    .letter-progress__dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .letter-progress__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: background var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
+    }
+    .letter-progress__dot.is-revealed {
+      background: color-mix(in srgb, var(--accent) 55%, var(--border));
+    }
+    .letter-progress__dot.is-current {
+      background: var(--gold);
+      transform: scale(1.2);
+    }
+
+    .letter-doc {
+      position: relative;
+      background: var(--paper);
+      border: 1px solid var(--paper-edge);
+      border-radius: var(--radius);
+      padding: var(--space-7) var(--space-5);
+      box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--bg) 40%, transparent),
+        0 24px 48px color-mix(in srgb, var(--bg) 45%, transparent);
+      cursor: pointer;
+      transition: border-color var(--dur) var(--ease-out);
+    }
+    @media (min-width: 520px) {
+      .letter-doc { padding: var(--space-9) var(--space-8); }
+    }
+    .letter-doc:focus-visible {
+      box-shadow: var(--focus-ring), 0 24px 48px color-mix(in srgb, var(--bg) 45%, transparent);
+    }
+    body.is-complete .letter-doc { cursor: default; }
+    .letter-doc__edge {
+      position: absolute;
+      inset: 10px;
+      border: 1px solid color-mix(in srgb, var(--paper-edge) 55%, transparent);
+      border-radius: calc(var(--radius) - 2px);
+      pointer-events: none;
+      opacity: 0.55;
+    }
+    .letter-doc__grain {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0.035;
+      mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 160px 160px;
+    }
+
+    .letter-doc__inner {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max-read);
+      margin-inline: auto;
+    }
+
+    .letter-head {
+      text-align: center;
+      margin-bottom: var(--space-7);
+      padding-bottom: var(--space-5);
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+    }
+    .letter-head__seal {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin: 0 auto var(--space-4);
+      border: 1px solid color-mix(in srgb, var(--gold) 42%, var(--border));
+      background:
+        radial-gradient(circle at 38% 32%, color-mix(in srgb, var(--gold) 22%, transparent), transparent 58%),
+        color-mix(in srgb, var(--gold) 7%, var(--bg));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .letter-head__seal span {
+      font-family: var(--font-display);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+    }
+    .letter-head__date {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: var(--space-3);
+    }
+    .letter-head__place {
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      font-style: italic;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+    }
+
+    .letter-prose {
+      font-family: var(--font-display);
+      font-size: clamp(1.0625rem, 2.2vw, 1.1875rem);
+      font-weight: 400;
+      line-height: 1.75;
+      letter-spacing: -0.01em;
+      color: var(--fg);
+    }
+    .letter-prose .salutation {
+      margin-bottom: 1.35em;
+      color: color-mix(in srgb, var(--fg) 92%, var(--gold));
+    }
+    .letter-prose p + p { margin-top: 1.2em; }
+    .letter-prose .aside {
+      color: var(--muted);
+      font-size: 0.95em;
+    }
+    .letter-prose .emphasis {
+      color: color-mix(in srgb, var(--fg) 90%, var(--gold));
+    }
+    .letter-prose em {
+      font-style: italic;
+      color: color-mix(in srgb, var(--fg) 92%, var(--gold));
+    }
+
+    .letter-layer {
+      display: none;
+    }
+    .letter-layer.is-visible {
+      display: block;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .letter-layer.is-visible.is-fresh {
+        animation: layer-in var(--dur-ceremonial) var(--ease-out) both;
+      }
+      @keyframes layer-in {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: none; }
+      }
+    }
+
+    .letter-signature {
+      margin-top: var(--space-8);
+      padding-top: var(--space-6);
+      border-top: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+      display: none;
+    }
+    .letter-signature.is-visible { display: block; }
+    @media (prefers-reduced-motion: no-preference) {
+      .letter-signature.is-visible.is-fresh {
+        animation: layer-in var(--dur-ceremonial) var(--ease-out) both;
+      }
+    }
+    .letter-signature__close {
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: var(--space-4);
+    }
+    .letter-signature__name {
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--gold);
+      margin-bottom: var(--space-2);
+    }
+    .letter-signature__post {
+      font-size: 0.875rem;
+      color: var(--text-tertiary);
+      line-height: 1.55;
+      max-width: 36ch;
+    }
+
+    .letter-hint {
+      margin-top: var(--space-5);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      min-height: var(--control-h);
+    }
+    .letter-hint__text {
+      font-size: 0.8125rem;
+      letter-spacing: 0.02em;
+      color: var(--text-tertiary);
+    }
+    .letter-hint__keys {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+    .kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 28px;
+      min-width: 28px;
+      padding: 0 var(--space-2);
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    body.is-complete .letter-hint__advance { display: none; }
+
+    .ending-actions {
+      margin-top: var(--space-7);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+    body.is-complete .ending-actions { display: flex; }
+    @media (min-width: 520px) {
+      .ending-actions { flex-direction: row; flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      body.is-complete .ending-actions {
+        animation: layer-in var(--dur-ceremonial) var(--ease-out) both;
+      }
+    }
+
+    /* Soft audio bar */
+    .audio-bar {
+      position: fixed;
+      left: var(--space-4);
+      right: var(--space-4);
+      bottom: var(--space-4);
+      z-index: 45;
+      display: none;
+      align-items: center;
+      gap: var(--space-3);
+      min-height: var(--control-h);
+      padding: 0 var(--space-3) 0 var(--space-4);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 28px color-mix(in srgb, var(--bg) 50%, transparent);
+      max-width: 420px;
+      margin-inline: auto;
+    }
+    body.is-inside .audio-bar { display: flex; }
+    @media (min-width: 640px) {
+      .audio-bar {
+        left: auto;
+        right: var(--space-5);
+        bottom: var(--space-5);
+        margin-inline: 0;
+      }
+    }
+    .audio-bar__status {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.75rem;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .audio-bar__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-tertiary);
+      flex-shrink: 0;
+    }
+    body.is-audio-live:not(.is-muted) .audio-bar__dot {
+      background: var(--accent);
+    }
+    .audio-bar .btn {
+      min-height: 36px;
+      padding: 0 var(--space-3);
+      font-size: 0.8125rem;
+      flex-shrink: 0;
+    }
+    .audio-bar .icon-btn {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+    .audio-bar .icon-btn svg { width: 16px; height: 16px; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-block: var(--space-5) var(--space-7);
+      margin-top: auto;
+    }
+    body.is-inside:not(.is-complete) .site-footer { display: none; }
+    .site-footer__inner {
+      width: min(100% - 2 * var(--space-5), var(--max-page));
+      margin-inline: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3) var(--space-5);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .site-footer__brand {
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .site-footer__meta {
+      font-size: 0.75rem;
+      color: var(--text-tertiary);
+      letter-spacing: 0.02em;
+    }
+    .site-footer__nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-4);
+    }
+    .site-footer__nav a {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--muted);
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .site-footer__nav a:hover { color: var(--fg); }
+
+    body.is-inside .stage {
+      padding-bottom: calc(var(--space-10) + 56px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atmosphere__haze"></div>
+    <div class="atmosphere__vignette"></div>
+    <div class="atmosphere__grain"></div>
+  </div>
+
+  <div class="site">
+    <header class="site-header">
+      <div class="site-header__inner">
+        <div class="header-left">
+          <a class="exit-link" href="soft-abyss-homepage.html" id="exit-link" title="Return to the sanctuary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+            <span id="exit-label">Sanctuary</span>
+          </a>
+          <span class="header-letter-id" id="header-letter-id" aria-hidden="true">LETTER · EDGE</span>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="header-mute" aria-pressed="true" aria-label="Ambient sound is muted. Activate to unmute." title="Mute">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+              <path class="mute-slash" d="M23 9l-6 6M17 9l6 6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="stage" data-od-id="letter-edge-stage">
+      <!-- GATE -->
+      <section class="panel is-active is-visible" id="panel-gate" data-panel="gate" aria-labelledby="gate-title">
+        <div class="gate">
+          <p class="gate__eyebrow">Experience · Literary letter</p>
+          <h1 class="gate__title" id="gate-title">A Letter from the Edge</h1>
+          <p class="gate__subtitle">A layered reading. The page opens only as far as you ask. Nothing hurries you.</p>
+
+          <div class="gate__letter-preview" aria-hidden="true">
+            <div class="letter-preview-inner">
+              <div class="letter-preview__seal"><span>E</span></div>
+              <p class="letter-preview__date">Undated · recovered</p>
+              <p class="letter-preview__title">From the edge of the known room</p>
+              <p class="letter-preview__meta">Ink still soft in places. The seal unbroken until you begin.</p>
+            </div>
+          </div>
+
+          <div class="session-notes" role="region" aria-label="Session notes for neurodivergent visitors">
+            <p class="session-notes__title">Before you enter</p>
+            <div class="session-chips">
+              <span class="chip chip--gold">Contemplative</span>
+              <span class="chip">~8–12 min</span>
+              <span class="chip">Reader-paced</span>
+              <span class="chip">Optional ambient</span>
+            </div>
+            <p>Session feel: contemplative. There is no timer, no score, and nothing that punishes leaving mid-way. Text arrives only when you advance it.</p>
+            <ul class="session-list">
+              <li>Advance by click, tap, Space, Enter, or → — never by auto-scroll or countdown</li>
+              <li>Motion is slow and ceremonial; reduced-motion is fully honored</li>
+              <li>Audio never autoplays — soft room tone only if you invite it</li>
+              <li>Mute stays within reach; exit returns you to the sanctuary</li>
+              <li>No jump scares, no horror assault language, no pressure to finish</li>
+            </ul>
+          </div>
+
+          <div class="gate__actions">
+            <button type="button" class="btn btn--primary" id="btn-begin" data-od-id="begin-letter">Open the letter</button>
+            <a class="btn btn--ghost" href="soft-abyss-homepage.html">Back to sanctuary</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- LETTER -->
+      <section class="panel" id="panel-letter" data-panel="letter" aria-live="polite" hidden>
+        <div class="letter-shell" id="letter-shell">
+          <div class="letter-progress" aria-hidden="true">
+            <span class="letter-progress__meta" id="progress-label">Fold 1 of 8</span>
+            <div class="letter-progress__dots" id="progress-dots"></div>
+          </div>
+
+          <article
+            class="letter-doc"
+            id="letter-doc"
+            role="button"
+            tabindex="0"
+            aria-label="A letter. Press Space, Enter, or click to reveal the next passage."
+          >
+            <div class="letter-doc__edge" aria-hidden="true"></div>
+            <div class="letter-doc__grain" aria-hidden="true"></div>
+            <div class="letter-doc__inner">
+              <header class="letter-head" id="layer-0">
+                <div class="letter-head__seal" aria-hidden="true"><span>E</span></div>
+                <p class="letter-head__date">The last evening of October</p>
+                <p class="letter-head__place">Written at the edge of the house, where the garden forgets to end</p>
+              </header>
+
+              <div class="letter-prose" id="letter-prose">
+                <!-- layers injected / revealed by script; static structure for no-JS fallback -->
+                <div class="letter-layer" data-layer="1">
+                  <p class="salutation">My dear companion of quieter hours—</p>
+                </div>
+                <div class="letter-layer" data-layer="2">
+                  <p>I write to you from a place that is not quite a location and not quite a mood. Call it the edge, if names help. It is the shelf of the world where the floorboards soften into fog, and the lamp still believes it is enough.</p>
+                </div>
+                <div class="letter-layer" data-layer="3">
+                  <p>Do not imagine a cliff. Cliffs are dramatic; they perform for strangers. This is more intimate: a threshold worn smooth by many soft exits. The kind of border you notice only when you stop walking and the house continues without you for half a breath.</p>
+                </div>
+                <div class="letter-layer" data-layer="4">
+                  <p class="aside">Outside, the trees keep their counsel. Something vast and unhurried moves behind the weather — not a monster, not a god, only a presence with good manners and a long memory.</p>
+                </div>
+                <div class="letter-layer" data-layer="5">
+                  <p>I have been listening. Not for messages. Messages are bright, and brightness is a kind of violence when you are already full of day. I have been listening for the shape of the silence between two ordinary sounds: the kettle’s almost-song, the floor’s patient complaint, the way a window holds the night as if it were a guest.</p>
+                </div>
+                <div class="letter-layer" data-layer="6">
+                  <p>They will tell you the edge is dangerous. Sometimes it is. More often it is simply honest. Here the stories we tell ourselves grow thin, and underneath is not terror but a colder comfort: that you may rest without proving anything, that the cosmos does not require your performance, that dread and coziness can share a single chair.</p>
+                </div>
+                <div class="letter-layer" data-layer="7">
+                  <p class="emphasis">If this letter finds you mid-scroll, mid-worry, mid-room — fold it slowly. There is no prize at the bottom. Only the permission to remain where the light is low and the hour is yours.</p>
+                </div>
+                <div class="letter-layer" data-layer="8">
+                  <p>I will not ask you to follow me further. The edge is not a destination. It is a way of standing. When you are ready, seal the page again. The house will keep your place. The night, for all its size, has learned how to be gentle with those who enter it without hurry.</p>
+                </div>
+              </div>
+
+              <footer class="letter-signature" id="letter-signature" hidden>
+                <p class="letter-signature__close">Yours, from the quiet brink,</p>
+                <p class="letter-signature__name">E.</p>
+                <p class="letter-signature__post">Postscript — If the room feels slightly larger after reading, that is only the edge noticing you back. Keep the lights low.</p>
+              </footer>
+            </div>
+          </article>
+
+          <div class="letter-hint">
+            <p class="letter-hint__text" id="hint-text">Tap the letter or press Space to continue.</p>
+            <div class="letter-hint__keys letter-hint__advance" aria-hidden="true">
+              <span class="kbd">Space</span>
+              <span class="kbd">Enter</span>
+              <span class="kbd">→</span>
+            </div>
+          </div>
+
+          <div class="ending-actions" id="ending-actions">
+            <button type="button" class="btn btn--primary" id="btn-replay" data-od-id="replay-letter">Read the letter again</button>
+            <a class="btn btn--ghost" href="soft-abyss-homepage.html">Return to sanctuary</a>
+            <a class="btn btn--subtle" href="soft-abyss-mixer.html">Open the mixer</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="audio-bar" id="audio-bar" role="region" aria-label="Optional ambient sound">
+      <span class="audio-bar__dot" aria-hidden="true"></span>
+      <span class="audio-bar__status" id="audio-status">Room rests silent until invited.</span>
+      <button type="button" class="btn btn--subtle" id="btn-ambient" aria-pressed="false">
+        Invite soft room
+      </button>
+      <button type="button" class="icon-btn" id="bar-mute" aria-pressed="true" aria-label="Ambient sound is muted. Activate to unmute." title="Mute">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+          <path class="mute-slash" d="M23 9l-6 6M17 9l6 6"/>
+        </svg>
+      </button>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div>
+          <div class="site-footer__brand">The Soft Abyss</div>
+          <p class="site-footer__meta">Keep the lights low · /letter-from-the-edge</p>
+        </div>
+        <nav class="site-footer__nav" aria-label="Related">
+          <a href="soft-abyss-homepage.html">Sanctuary</a>
+          <a href="soft-abyss-tape-07.html">Tape 07</a>
+          <a href="soft-abyss-mixer.html">Mixer</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="announce" aria-live="polite"></div>
+
+  <script>
+(function () {
+  "use strict";
+
+  var prefersReduced =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var TOTAL_LAYERS = 8; /* body folds; signature is final seal after last */
+
+  var el = {
+    panelGate: document.getElementById("panel-gate"),
+    panelLetter: document.getElementById("panel-letter"),
+    btnBegin: document.getElementById("btn-begin"),
+    btnReplay: document.getElementById("btn-replay"),
+    letterDoc: document.getElementById("letter-doc"),
+    letterSignature: document.getElementById("letter-signature"),
+    progressLabel: document.getElementById("progress-label"),
+    progressDots: document.getElementById("progress-dots"),
+    hintText: document.getElementById("hint-text"),
+    exitLabel: document.getElementById("exit-label"),
+    announce: document.getElementById("announce"),
+    btnAmbient: document.getElementById("btn-ambient"),
+    headerMute: document.getElementById("header-mute"),
+    barMute: document.getElementById("bar-mute"),
+    audioStatus: document.getElementById("audio-status"),
+    endingActions: document.getElementById("ending-actions")
+  };
+
+  var state = {
+    layer: 0, /* 0 = head only, 1..8 body, 9 = signature complete */
+    audioOn: false,
+    muted: true
+  };
+
+  var audioCtx = null;
+  var masterGain = null;
+  var nodes = [];
+
+  /* ---------- Progress UI ---------- */
+  function buildDots() {
+    if (!el.progressDots) return;
+    el.progressDots.innerHTML = "";
+    for (var i = 1; i <= TOTAL_LAYERS + 1; i++) {
+      var d = document.createElement("span");
+      d.className = "letter-progress__dot";
+      d.setAttribute("data-i", String(i));
+      el.progressDots.appendChild(d);
+    }
+  }
+
+  function updateProgress() {
+    var shown = Math.min(state.layer, TOTAL_LAYERS + 1);
+    if (el.progressLabel) {
+      if (state.layer === 0) {
+        el.progressLabel.textContent = "Seal unbroken";
+      } else if (state.layer <= TOTAL_LAYERS) {
+        el.progressLabel.textContent = "Fold " + state.layer + " of " + TOTAL_LAYERS;
+      } else {
+        el.progressLabel.textContent = "Letter complete";
+      }
+    }
+    if (el.progressDots) {
+      el.progressDots.querySelectorAll(".letter-progress__dot").forEach(function (dot) {
+        var i = parseInt(dot.getAttribute("data-i"), 10);
+        dot.classList.toggle("is-revealed", i <= shown);
+        dot.classList.toggle("is-current", i === shown && state.layer > 0);
+      });
+    }
+    if (el.hintText) {
+      if (state.layer === 0) {
+        el.hintText.textContent = "Tap the letter or press Space to begin reading.";
+      } else if (state.layer < TOTAL_LAYERS) {
+        el.hintText.textContent = "Continue when you are ready — nothing advances alone.";
+      } else if (state.layer === TOTAL_LAYERS) {
+        el.hintText.textContent = "One fold remains — the signature waits.";
+      } else {
+        el.hintText.textContent = "The letter is whole. You may read again, or leave quietly.";
+      }
+    }
+    if (el.letterDoc) {
+      if (state.layer > TOTAL_LAYERS) {
+        el.letterDoc.setAttribute(
+          "aria-label",
+          "A letter from the edge. Reading complete. Use the buttons below to replay or return."
+        );
+        el.letterDoc.removeAttribute("role");
+        el.letterDoc.removeAttribute("tabindex");
+      } else {
+        el.letterDoc.setAttribute("role", "button");
+        el.letterDoc.setAttribute("tabindex", "0");
+        el.letterDoc.setAttribute(
+          "aria-label",
+          "A letter. Press Space, Enter, or click to reveal the next passage. Fold " +
+            Math.max(state.layer, 0) +
+            " of " +
+            TOTAL_LAYERS +
+            "."
+        );
+      }
+    }
+  }
+
+  function clearFresh() {
+    document.querySelectorAll(".is-fresh").forEach(function (n) {
+      n.classList.remove("is-fresh");
+    });
+  }
+
+  function revealTo(targetLayer) {
+    clearFresh();
+    var layers = document.querySelectorAll(".letter-layer");
+    layers.forEach(function (node) {
+      var n = parseInt(node.getAttribute("data-layer"), 10);
+      var was = node.classList.contains("is-visible");
+      if (n <= targetLayer && n >= 1) {
+        node.classList.add("is-visible");
+        if (!was && n === targetLayer) node.classList.add("is-fresh");
+      } else {
+        node.classList.remove("is-visible");
+      }
+    });
+
+    var complete = targetLayer > TOTAL_LAYERS;
+    if (el.letterSignature) {
+      if (complete) {
+        var wasHidden = el.letterSignature.hidden;
+        el.letterSignature.hidden = false;
+        el.letterSignature.classList.add("is-visible");
+        if (wasHidden) el.letterSignature.classList.add("is-fresh");
+      } else {
+        el.letterSignature.hidden = true;
+        el.letterSignature.classList.remove("is-visible", "is-fresh");
+      }
+    }
+
+    document.body.classList.toggle("is-complete", complete);
+    if (el.exitLabel) {
+      el.exitLabel.textContent = complete ? "Sanctuary" : "Leave quietly";
+    }
+
+    state.layer = targetLayer;
+    updateProgress();
+
+    if (el.announce) {
+      if (complete) {
+        el.announce.textContent = "Letter complete. Signature revealed.";
+      } else if (targetLayer === 0) {
+        el.announce.textContent = "Letter opened. Header visible.";
+      } else {
+        el.announce.textContent = "Fold " + targetLayer + " of " + TOTAL_LAYERS + " revealed.";
+      }
+    }
+  }
+
+  function advance() {
+    if (state.layer > TOTAL_LAYERS) return;
+    revealTo(state.layer + 1);
+
+    /* Gentle scroll to keep new text in view */
+    if (state.layer > 0 && state.layer <= TOTAL_LAYERS) {
+      var layerEl = document.querySelector('.letter-layer[data-layer="' + state.layer + '"]');
+      if (layerEl && layerEl.scrollIntoView) {
+        try {
+          layerEl.scrollIntoView({
+            behavior: prefersReduced ? "auto" : "smooth",
+            block: "nearest"
+          });
+        } catch (e) {
+          layerEl.scrollIntoView(true);
+        }
+      }
+    } else if (state.layer > TOTAL_LAYERS && el.letterSignature) {
+      try {
+        el.letterSignature.scrollIntoView({
+          behavior: prefersReduced ? "auto" : "smooth",
+          block: "nearest"
+        });
+      } catch (e) {
+        el.letterSignature.scrollIntoView(true);
+      }
+    }
+  }
+
+  /* ---------- Panels ---------- */
+  function showPanel(which) {
+    var gate = el.panelGate;
+    var letter = el.panelLetter;
+    if (!gate || !letter) return;
+
+    if (which === "gate") {
+      document.body.classList.remove("is-inside", "is-complete");
+      if (el.exitLabel) el.exitLabel.textContent = "Sanctuary";
+      letter.classList.remove("is-active", "is-visible");
+      letter.hidden = true;
+      gate.hidden = false;
+      gate.classList.add("is-active", "is-visible");
+      try {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      } catch (e) { /* ignore */ }
+    } else {
+      gate.classList.remove("is-active", "is-visible");
+      gate.hidden = true;
+      letter.hidden = false;
+      letter.classList.add("is-active", "is-visible");
+      document.body.classList.add("is-inside");
+    }
+  }
+
+  function beginLetter() {
+    showPanel("letter");
+    revealTo(0);
+    if (prefersReduced) {
+      window.scrollTo(0, 0);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    window.setTimeout(function () {
+      if (el.letterDoc && el.letterDoc.focus) {
+        try {
+          el.letterDoc.focus({ preventScroll: true });
+        } catch (e) {
+          el.letterDoc.focus();
+        }
+      }
+    }, prefersReduced ? 0 : 80);
+    try {
+      history.replaceState(null, "", "#/letter");
+    } catch (e) { /* ignore */ }
+  }
+
+  function replayLetter() {
+    document.body.classList.remove("is-complete");
+    revealTo(0);
+    if (prefersReduced) {
+      window.scrollTo(0, 0);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    window.setTimeout(function () {
+      if (el.letterDoc) {
+        el.letterDoc.setAttribute("role", "button");
+        el.letterDoc.setAttribute("tabindex", "0");
+        try {
+          el.letterDoc.focus({ preventScroll: true });
+        } catch (e) {
+          el.letterDoc.focus();
+        }
+      }
+    }, prefersReduced ? 0 : 60);
+    if (el.announce) el.announce.textContent = "Letter returned to the first fold.";
+  }
+
+  /* ---------- Audio (user-initiated only) ---------- */
+  function rampGain(g, value, time) {
+    if (!g || !audioCtx) return;
+    var now = audioCtx.currentTime;
+    g.gain.cancelScheduledValues(now);
+    g.gain.setValueAtTime(g.gain.value, now);
+    g.gain.linearRampToValueAtTime(value, now + time);
+  }
+
+  function ensureAudio() {
+    if (audioCtx) return true;
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return false;
+    audioCtx = new Ctx();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = 0;
+    masterGain.connect(audioCtx.destination);
+
+    /* Soft brown-ish noise as distant room */
+    var bufferSize = 2 * audioCtx.sampleRate;
+    var noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    var data = noiseBuffer.getChannelData(0);
+    var last = 0;
+    for (var i = 0; i < bufferSize; i++) {
+      var white = Math.random() * 2 - 1;
+      last = (last + 0.02 * white) / 1.02;
+      data[i] = last * 3.5;
+    }
+    var noise = audioCtx.createBufferSource();
+    noise.buffer = noiseBuffer;
+    noise.loop = true;
+    var noiseFilter = audioCtx.createBiquadFilter();
+    noiseFilter.type = "lowpass";
+    noiseFilter.frequency.value = 420;
+    noiseFilter.Q.value = 0.6;
+    var noiseGain = audioCtx.createGain();
+    noiseGain.gain.value = 0.045;
+    noise.connect(noiseFilter);
+    noiseFilter.connect(noiseGain);
+    noiseGain.connect(masterGain);
+    noise.start();
+    nodes.push(noise);
+
+    /* Very soft low drone */
+    var osc = audioCtx.createOscillator();
+    osc.type = "sine";
+    osc.frequency.value = 55;
+    var oscGain = audioCtx.createGain();
+    oscGain.gain.value = 0.012;
+    osc.connect(oscGain);
+    oscGain.connect(masterGain);
+    osc.start();
+    nodes.push(osc);
+
+    var osc2 = audioCtx.createOscillator();
+    osc2.type = "sine";
+    osc2.frequency.value = 82.5;
+    var osc2Gain = audioCtx.createGain();
+    osc2Gain.gain.value = 0.006;
+    osc2.connect(osc2Gain);
+    osc2Gain.connect(masterGain);
+    osc2.start();
+    nodes.push(osc2);
+
+    return true;
+  }
+
+  function applyAudioLevel() {
+    if (!masterGain) return;
+    var target = state.audioOn && !state.muted ? 0.85 : 0;
+    rampGain(masterGain, target, prefersReduced ? 0.05 : 0.9);
+    document.body.classList.toggle("is-audio-live", state.audioOn);
+    updateAudioUI();
+  }
+
+  function updateAudioUI() {
+    if (el.audioStatus) {
+      if (!state.audioOn) {
+        el.audioStatus.textContent = "Room rests silent until invited.";
+      } else if (state.muted) {
+        el.audioStatus.textContent = "Room ready · currently muted.";
+      } else {
+        el.audioStatus.textContent = "Soft room tone · low drone · nothing sharp.";
+      }
+    }
+    if (el.btnAmbient) {
+      el.btnAmbient.setAttribute("aria-pressed", state.audioOn ? "true" : "false");
+      el.btnAmbient.textContent = state.audioOn ? "Release room" : "Invite soft room";
+    }
+    var muteLabel = state.muted
+      ? "Ambient sound is muted. Activate to unmute."
+      : "Ambient sound is on. Activate to mute.";
+    [el.headerMute, el.barMute].forEach(function (btn) {
+      if (!btn) return;
+      btn.setAttribute("aria-pressed", state.muted ? "true" : "false");
+      btn.setAttribute("aria-label", muteLabel);
+    });
+    document.body.classList.toggle("is-muted", state.muted);
+    document.body.classList.toggle("is-audio-live", state.audioOn);
+  }
+
+  function toggleAmbient() {
+    if (!state.audioOn) {
+      if (!ensureAudio()) {
+        if (el.audioStatus) el.audioStatus.textContent = "Audio unavailable in this browser.";
+        return;
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      state.audioOn = true;
+      /* Inviting room also unmutes for clarity of intent */
+      state.muted = false;
+    } else {
+      state.audioOn = false;
+    }
+    applyAudioLevel();
+  }
+
+  function setMuted(m) {
+    state.muted = m;
+    if (!state.muted && state.audioOn && audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+    applyAudioLevel();
+  }
+
+  function toggleMute() {
+    setMuted(!state.muted);
+  }
+
+  /* ---------- Events ---------- */
+  function onLetterActivate(e) {
+    if (state.layer > TOTAL_LAYERS) return;
+    if (e) {
+      e.preventDefault();
+    }
+    advance();
+  }
+
+  if (el.btnBegin) el.btnBegin.addEventListener("click", beginLetter);
+  if (el.btnReplay) el.btnReplay.addEventListener("click", replayLetter);
+  if (el.btnAmbient) el.btnAmbient.addEventListener("click", toggleAmbient);
+  if (el.headerMute) el.headerMute.addEventListener("click", toggleMute);
+  if (el.barMute) el.barMute.addEventListener("click", toggleMute);
+
+  if (el.letterDoc) {
+    el.letterDoc.addEventListener("click", function (e) {
+      /* Ignore clicks on nested interactive if any */
+      if (e.target.closest && e.target.closest("a, button")) return;
+      onLetterActivate(e);
+    });
+    el.letterDoc.addEventListener("keydown", function (e) {
+      if (e.key === " " || e.key === "Enter" || e.key === "ArrowRight") {
+        onLetterActivate(e);
+      }
+    });
+  }
+
+  /* Global keys when inside letter (not when typing elsewhere) */
+  document.addEventListener("keydown", function (e) {
+    if (!document.body.classList.contains("is-inside")) return;
+    if (document.body.classList.contains("is-complete") && e.key !== " ") return;
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "BUTTON" || tag === "A") return;
+    if (e.key === " " || e.key === "Enter" || e.key === "ArrowRight") {
+      if (state.layer <= TOTAL_LAYERS) {
+        onLetterActivate(e);
+      }
+    }
+  });
+
+  function boot() {
+    buildDots();
+    updateAudioUI();
+    var h = (window.location.hash || "").replace(/^#\/?/, "");
+    if (h === "letter" || h === "read") {
+      beginLetter();
+    } else {
+      showPanel("gate");
+      updateProgress();
+    }
+  }
+
+  boot();
+
+  window.addEventListener("hashchange", function () {
+    var h = (window.location.hash || "").replace(/^#\/?/, "");
+    if (h === "letter" || h === "read") {
+      if (!document.body.classList.contains("is-inside")) beginLetter();
+    } else if (!h) {
+      showPanel("gate");
+    }
+  });
+
+  window.addEventListener("pagehide", function () {
+    if (audioCtx && audioCtx.state !== "closed") {
+      try {
+        if (masterGain) rampGain(masterGain, 0, 0.1);
+      } catch (e) { /* ignore */ }
+    }
+  });
+})();
+  </script>
+</body>
+</html>
