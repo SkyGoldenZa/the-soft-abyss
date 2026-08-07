@@ -1,0 +1,1642 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0c0c0f" />
+  <meta name="description" content="Tape 07 — The Quiet Frequency. A short branching found-tape for The Soft Abyss. ~6–9 min · low stimulation · optional soft audio." />
+  <title>Tape 07 — The Quiet Frequency · The Soft Abyss</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&display=swap" />
+  <style>
+    :root {
+      --bg: #0c0c0f;
+      --surface: #141418;
+      --bg-soft: #1a1a20;
+      --fg: #e8e4df;
+      --muted: #9a9590;
+      --text-tertiary: #6b6662;
+      --border: #2a2833;
+      --border-soft: #3d3a4a;
+      --accent: #8b7aa8;
+      --gold: #c9a66b;
+      --font-display: "Literata", "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+      --font-body: Inter, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "IBM Plex Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --radius: 8px;
+      --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+      --space-5: 20px; --space-6: 24px; --space-7: 32px; --space-8: 40px;
+      --space-9: 48px; --space-10: 64px; --space-11: 80px; --space-12: 96px;
+      --control-h: 44px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur: 420ms;
+      --dur-slow: 560ms;
+      --dur-ceremonial: 700ms;
+      --max-read: 68ch;
+      --max-page: 720px;
+      --header-h: 56px;
+      --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px color-mix(in srgb, var(--accent) 75%, transparent);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--fg);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+    p { margin: 0; }
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+    }
+    :focus { outline: none; }
+    :focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+      border-radius: calc(var(--radius) - 2px);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: var(--space-4);
+      top: var(--space-4);
+      z-index: 100;
+      padding: 0 var(--space-4);
+      min-height: var(--control-h);
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      color: var(--fg);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transform: translateY(-120%);
+      transition: transform var(--dur) var(--ease-out);
+    }
+    .skip-link:focus { transform: none; box-shadow: var(--focus-ring); }
+
+    /* Atmosphere — quieter than homepage when deep in tape */
+    .atmosphere {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .atmosphere__haze {
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(ellipse 65% 45% at 50% 8%, color-mix(in srgb, var(--accent) 8%, transparent) 0%, transparent 55%),
+        radial-gradient(ellipse 40% 35% at 78% 72%, color-mix(in srgb, var(--gold) 3.5%, transparent) 0%, transparent 50%),
+        radial-gradient(ellipse 42% 32% at 14% 78%, color-mix(in srgb, var(--accent) 4%, transparent) 0%, transparent 48%);
+      transition: opacity var(--dur-slow) var(--ease-out);
+    }
+    body.is-inside .atmosphere__haze {
+      background:
+        radial-gradient(ellipse 55% 40% at 50% 0%, color-mix(in srgb, var(--accent) 6%, transparent) 0%, transparent 52%),
+        radial-gradient(ellipse 35% 30% at 70% 80%, color-mix(in srgb, var(--gold) 2.5%, transparent) 0%, transparent 48%);
+    }
+    body.is-audio-live .atmosphere__haze {
+      background:
+        radial-gradient(ellipse 60% 42% at 50% 5%, color-mix(in srgb, var(--accent) 10%, transparent) 0%, transparent 55%),
+        radial-gradient(ellipse 38% 32% at 75% 75%, color-mix(in srgb, var(--gold) 4%, transparent) 0%, transparent 50%);
+    }
+    .atmosphere__vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 88% 78% at 50% 42%, transparent 28%, color-mix(in srgb, var(--bg) 78%, transparent) 100%);
+    }
+    .atmosphere__grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.05;
+      mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+    body.is-inside .atmosphere__grain { opacity: 0.062; }
+
+    .site {
+      position: relative;
+      z-index: 1;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Minimal chrome while inside the tape */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color var(--dur) var(--ease-out), opacity var(--dur) var(--ease-out);
+    }
+    body.is-inside .site-header {
+      border-bottom-color: color-mix(in srgb, var(--border) 35%, transparent);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+    }
+    .site-header__inner {
+      width: min(100% - 2 * var(--space-5), 960px);
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-width: 0;
+    }
+    .exit-link {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      min-height: var(--control-h);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 0 var(--space-2);
+      border-radius: var(--radius);
+      transition: color var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
+    }
+    .exit-link:hover { color: var(--fg); background: color-mix(in srgb, var(--bg-soft) 70%, transparent); }
+    .exit-link svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .header-tape-id {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-slow) var(--ease-out);
+      white-space: nowrap;
+    }
+    body.is-inside .header-tape-id { opacity: 1; }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .icon-btn {
+      width: var(--control-h);
+      height: var(--control-h);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      transition: color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
+    }
+    .icon-btn:hover { color: var(--fg); border-color: var(--border-soft); background: var(--bg-soft); }
+    .icon-btn[aria-pressed="true"] {
+      color: var(--fg);
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    }
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .mute-slash { opacity: 1; transition: opacity var(--dur) var(--ease-out); }
+    body.is-audio-live:not(.is-muted) .mute-slash { opacity: 0; }
+
+    /* Main stage */
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      width: min(100% - 2 * var(--space-5), var(--max-page));
+      margin-inline: auto;
+      padding-block: var(--space-8) var(--space-10);
+      min-height: calc(100dvh - var(--header-h));
+    }
+    @media (min-width: 640px) {
+      .stage { padding-block: var(--space-10) var(--space-11); }
+    }
+
+    .panel {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      opacity: 0;
+    }
+    .panel.is-active {
+      display: flex;
+    }
+    .panel.is-visible {
+      opacity: 1;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .panel.is-active {
+        animation: panel-in var(--dur-ceremonial) var(--ease-out) both;
+      }
+      @keyframes panel-in {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: none; }
+      }
+      .panel.is-leaving {
+        animation: panel-out 320ms var(--ease-out) both;
+      }
+      @keyframes panel-out {
+        from { opacity: 1; transform: none; }
+        to { opacity: 0; transform: translateY(-6px); }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .panel.is-active { opacity: 1; }
+    }
+
+    /* Gate / threshold */
+    .gate {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 36rem;
+      margin-inline: auto;
+      width: 100%;
+    }
+    .gate__eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: var(--space-5);
+    }
+    .gate__title {
+      font-size: clamp(2rem, 6.5vw, 2.75rem);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: var(--space-3);
+      max-width: 14ch;
+    }
+    .gate__subtitle {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-bottom: var(--space-7);
+      max-width: 32ch;
+    }
+    .gate__cassette {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-5);
+      margin-bottom: var(--space-7);
+      overflow: hidden;
+    }
+    .gate__cassette::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 70% 60% at 30% 40%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 65%);
+    }
+    .gate__cassette-inner { position: relative; z-index: 1; }
+    .cassette-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-6);
+      padding: var(--space-5) 0 var(--space-4);
+    }
+    .cassette-reel {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1.5px solid color-mix(in srgb, var(--muted) 45%, var(--border));
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 50%, transparent 28%, color-mix(in srgb, var(--border-soft) 60%, transparent) 29%, color-mix(in srgb, var(--border-soft) 60%, transparent) 32%, transparent 33%),
+        var(--bg);
+    }
+    .cassette-reel::after {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--muted) 35%, var(--bg));
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      body.is-audio-live:not(.is-muted) .cassette-reel {
+        animation: reel-spin 12s linear infinite;
+      }
+      @keyframes reel-spin {
+        to { transform: rotate(360deg); }
+      }
+    }
+    .cassette-window {
+      width: 72px;
+      height: 28px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .cassette-window::after {
+      content: "";
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 50%;
+      height: 1px;
+      background: color-mix(in srgb, var(--gold) 35%, var(--border));
+      transform: translateY(-50%);
+    }
+    .cassette-label {
+      border-top: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+      padding-top: var(--space-4);
+      display: grid;
+      gap: var(--space-2);
+    }
+    .cassette-label__id {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .cassette-label__title {
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .cassette-label__meta {
+      font-size: 0.8125rem;
+      color: var(--text-tertiary);
+      line-height: 1.5;
+    }
+
+    .session-notes {
+      background: color-mix(in srgb, var(--surface) 70%, transparent);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-5);
+      margin-bottom: var(--space-7);
+    }
+    .session-notes__title {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: var(--space-4);
+    }
+    .session-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 0 var(--space-3);
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .chip--gold {
+      color: var(--gold);
+      border-color: color-mix(in srgb, var(--gold) 30%, var(--border));
+      background: color-mix(in srgb, var(--gold) 8%, var(--bg));
+    }
+    .session-notes p {
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: var(--max-read);
+    }
+    .session-notes p + p { margin-top: var(--space-3); }
+    .session-list {
+      list-style: none;
+      margin: var(--space-4) 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .session-list li {
+      display: flex;
+      gap: var(--space-3);
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .session-list li::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      margin-top: 0.55em;
+      border-radius: 50%;
+      background: var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    .gate__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      min-height: var(--control-h);
+      padding: 0 var(--space-5);
+      border-radius: var(--radius);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      border: 1px solid transparent;
+      transition: background var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+    }
+    .btn--primary {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+    .btn--primary:hover {
+      background: color-mix(in srgb, var(--accent) 88%, var(--fg));
+      border-color: color-mix(in srgb, var(--accent) 88%, var(--fg));
+      color: var(--bg);
+    }
+    .btn--ghost {
+      background: transparent;
+      color: var(--fg);
+      border-color: var(--border-soft);
+    }
+    .btn--ghost:hover {
+      background: var(--bg-soft);
+      border-color: color-mix(in srgb, var(--border-soft) 70%, var(--fg));
+    }
+    .btn--subtle {
+      background: var(--surface);
+      color: var(--fg);
+      border-color: var(--border);
+    }
+    .btn--subtle:hover {
+      background: var(--bg-soft);
+      border-color: var(--border-soft);
+    }
+    .btn--subtle[aria-pressed="true"] {
+      border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+      background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+    }
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* Experience reading surface */
+    .tape-frame {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      max-width: var(--max-read);
+      width: 100%;
+      margin-inline: auto;
+    }
+    .tape-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2) var(--space-4);
+      margin-bottom: var(--space-6);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+    }
+    .tape-meta__id {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .tape-meta__stamp {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.05em;
+      color: var(--text-tertiary);
+    }
+    .tape-meta__freq {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-left: auto;
+    }
+    @media (max-width: 480px) {
+      .tape-meta__freq { margin-left: 0; width: 100%; }
+    }
+
+    .tape-prose {
+      font-family: var(--font-display);
+      font-size: clamp(1.0625rem, 2.2vw, 1.1875rem);
+      font-weight: 400;
+      line-height: 1.72;
+      letter-spacing: -0.01em;
+      color: var(--fg);
+      max-width: var(--max-read);
+    }
+    .tape-prose p + p { margin-top: 1.15em; }
+    .tape-prose .voice {
+      color: color-mix(in srgb, var(--fg) 88%, var(--accent));
+      font-style: italic;
+    }
+    .tape-prose .aside {
+      color: var(--muted);
+      font-size: 0.95em;
+    }
+    .tape-prose .degrade {
+      color: color-mix(in srgb, var(--fg) 82%, var(--muted));
+    }
+    .tape-prose em {
+      font-style: italic;
+      color: color-mix(in srgb, var(--fg) 92%, var(--gold));
+    }
+
+    .tape-break {
+      height: 1px;
+      border: 0;
+      margin: var(--space-7) 0;
+      background: linear-gradient(90deg, transparent, var(--border) 15%, var(--border) 85%, transparent);
+    }
+
+    .choices {
+      margin-top: auto;
+      padding-top: var(--space-8);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+    .choices__label {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: var(--space-1);
+    }
+    .choice {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-4);
+      width: 100%;
+      text-align: left;
+      min-height: var(--control-h);
+      padding: var(--space-4) var(--space-5);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      transition: border-color var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
+    }
+    .choice:hover {
+      border-color: var(--border-soft);
+      background: color-mix(in srgb, var(--surface) 65%, var(--bg-soft));
+    }
+    .choice:focus-visible {
+      box-shadow: var(--focus-ring);
+    }
+    .choice__mark {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      padding-top: 0.15em;
+      flex-shrink: 0;
+      min-width: 1.25rem;
+    }
+    .choice__text {
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      font-weight: 400;
+    }
+    .choice__hint {
+      display: block;
+      margin-top: var(--space-1);
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      line-height: 1.45;
+      color: var(--text-tertiary);
+      letter-spacing: 0;
+    }
+
+    .continue-row {
+      margin-top: auto;
+      padding-top: var(--space-8);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      align-items: center;
+    }
+
+    /* Ending */
+    .ending-seal {
+      margin-bottom: var(--space-6);
+      padding: var(--space-4) var(--space-5);
+      border: 1px solid color-mix(in srgb, var(--gold) 25%, var(--border));
+      border-radius: var(--radius);
+      background: color-mix(in srgb, var(--gold) 6%, var(--surface));
+    }
+    .ending-seal__label {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: var(--space-2);
+    }
+    .ending-seal__name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .ending-actions {
+      margin-top: var(--space-8);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+    @media (min-width: 520px) {
+      .ending-actions { flex-direction: row; flex-wrap: wrap; }
+    }
+
+    /* Soft audio bar — only after enter, never autoplay */
+    .audio-bar {
+      position: fixed;
+      left: var(--space-4);
+      right: var(--space-4);
+      bottom: var(--space-4);
+      z-index: 45;
+      display: none;
+      align-items: center;
+      gap: var(--space-3);
+      min-height: var(--control-h);
+      padding: 0 var(--space-3) 0 var(--space-4);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 28px color-mix(in srgb, var(--bg) 50%, transparent);
+      max-width: 420px;
+      margin-inline: auto;
+    }
+    body.is-inside .audio-bar { display: flex; }
+    @media (min-width: 640px) {
+      .audio-bar {
+        left: auto;
+        right: var(--space-5);
+        bottom: var(--space-5);
+        margin-inline: 0;
+      }
+    }
+    .audio-bar__status {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.75rem;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .audio-bar__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-tertiary);
+      flex-shrink: 0;
+    }
+    body.is-audio-live:not(.is-muted) .audio-bar__dot {
+      background: var(--accent);
+    }
+    .audio-bar .btn {
+      min-height: 36px;
+      padding: 0 var(--space-3);
+      font-size: 0.8125rem;
+      flex-shrink: 0;
+    }
+    .audio-bar .icon-btn {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+    .audio-bar .icon-btn svg { width: 16px; height: 16px; }
+
+    /* Live region for screen readers */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Footer only on gate / ending — not during deep tape */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-block: var(--space-5) var(--space-7);
+      margin-top: auto;
+    }
+    body.is-inside:not(.is-ended) .site-footer { display: none; }
+    .site-footer__inner {
+      width: min(100% - 2 * var(--space-5), var(--max-page));
+      margin-inline: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3) var(--space-5);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .site-footer__brand {
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .site-footer__meta {
+      font-size: 0.75rem;
+      color: var(--text-tertiary);
+      letter-spacing: 0.02em;
+    }
+    .site-footer__nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-4);
+    }
+    .site-footer__nav a {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--muted);
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .site-footer__nav a:hover { color: var(--fg); }
+
+    /* Space for fixed audio bar when inside */
+    body.is-inside .stage {
+      padding-bottom: calc(var(--space-10) + 56px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .cassette-reel { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atmosphere__haze"></div>
+    <div class="atmosphere__vignette"></div>
+    <div class="atmosphere__grain"></div>
+  </div>
+
+  <div class="site">
+    <header class="site-header">
+      <div class="site-header__inner">
+        <div class="header-left">
+          <a class="exit-link" href="soft-abyss-homepage.html" id="exit-link" title="Return to the sanctuary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+            <span id="exit-label">Sanctuary</span>
+          </a>
+          <span class="header-tape-id" id="header-tape-id" aria-hidden="true">TAPE · 07</span>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="header-mute" aria-pressed="true" aria-label="Tape sound is muted. Activate to unmute." title="Mute">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+              <path class="mute-slash" d="M23 9l-6 6M17 9l6 6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="stage" data-od-id="tape-07-stage">
+      <!-- GATE -->
+      <section class="panel is-active is-visible" id="panel-gate" data-panel="gate" aria-labelledby="gate-title">
+        <div class="gate">
+          <p class="gate__eyebrow">Experience · Found tape</p>
+          <h1 class="gate__title" id="gate-title">Tape 07 — The Quiet Frequency</h1>
+          <p class="gate__subtitle">A short branching piece. Soft choices. Something hums just under hearing.</p>
+
+          <div class="gate__cassette" aria-hidden="true">
+            <div class="gate__cassette-inner">
+              <div class="cassette-visual">
+                <div class="cassette-reel"></div>
+                <div class="cassette-window"></div>
+                <div class="cassette-reel"></div>
+              </div>
+              <div class="cassette-label">
+                <span class="cassette-label__id">Archive · TAPE-07</span>
+                <span class="cassette-label__title">The Quiet Frequency</span>
+                <span class="cassette-label__meta">Side A recovered · undated · soft degradation present</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="session-notes" role="region" aria-label="Session notes for neurodivergent visitors">
+            <p class="session-notes__title">Before you enter</p>
+            <div class="session-chips">
+              <span class="chip chip--gold">~6–9 min</span>
+              <span class="chip">Low stimulation</span>
+              <span class="chip">Optional soft audio</span>
+            </div>
+            <p>Session length is approximate. There is no timer, no score, and nothing that punishes leaving mid-way. Branches are gentle and contemplative.</p>
+            <ul class="session-list">
+              <li>Motion is slow and ceremonial; reduced-motion is fully honored</li>
+              <li>Audio never autoplays — soft tape hiss only if you invite it</li>
+              <li>Mute stays within reach; exit returns you to the sanctuary</li>
+              <li>No jump scares, no horror assault language, no countdown pressure</li>
+            </ul>
+          </div>
+
+          <div class="gate__actions">
+            <button type="button" class="btn btn--primary" id="btn-begin" data-od-id="begin-tape">Begin the tape</button>
+            <a class="btn btn--ghost" href="soft-abyss-homepage.html">Back to sanctuary</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dynamic narrative host -->
+      <section class="panel" id="panel-story" data-panel="story" aria-live="polite" hidden>
+        <article class="tape-frame" id="story-root">
+          <!-- filled by script -->
+        </article>
+      </section>
+    </main>
+
+    <div class="audio-bar" id="audio-bar" role="region" aria-label="Optional tape audio">
+      <span class="audio-bar__dot" aria-hidden="true"></span>
+      <span class="audio-bar__status" id="audio-status">Tape rests silent until invited.</span>
+      <button type="button" class="btn btn--subtle" id="btn-hiss" aria-pressed="false">
+        Invite soft hiss
+      </button>
+      <button type="button" class="icon-btn" id="bar-mute" aria-pressed="true" aria-label="Tape sound is muted. Activate to unmute." title="Mute">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+          <path class="mute-slash" d="M23 9l-6 6M17 9l6 6"/>
+        </svg>
+      </button>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div>
+          <div class="site-footer__brand">The Soft Abyss</div>
+          <p class="site-footer__meta">Keep the lights low · /tape-07</p>
+        </div>
+        <nav class="site-footer__nav" aria-label="Related">
+          <a href="soft-abyss-homepage.html">Sanctuary</a>
+          <a href="soft-abyss-mixer.html">Mixer</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="announce" aria-live="polite"></div>
+
+  <script>
+(function () {
+  "use strict";
+
+  var prefersReduced =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Narrative graph ----------
+     Gentle Archive 81-inspired found tape.
+     Choices are contemplative; endings soft.
+  -------------------------------------- */
+  var NODES = {
+    intro: {
+      id: "intro",
+      stamp: "00:00 · recovered",
+      freq: "— Hz",
+      body: [
+        { t: "p", c: "The cassette is warm from a pocket that is no longer here. Its label is hand-lettered in faded ink:" },
+        { t: "p", c: "<em>07 · Quiet Frequency</em>" },
+        { t: "p", cls: "aside", c: "You press play. The room does not change. Only the air seems to lean closer." },
+        { t: "p", cls: "voice", c: "If this finds you — good. I am not sure who I am speaking to. I am less sure who is speaking. The number on the box is seven. The number on the wall clock is wrong." },
+        { t: "p", cls: "degrade", c: "[ soft grit · a held breath · then a tone so low it is almost a room ]" }
+      ],
+      choices: [
+        {
+          label: "Stay with the tone",
+          hint: "Let the hum settle under the words.",
+          to: "tone"
+        },
+        {
+          label: "Listen for the room around the speaker",
+          hint: "Chairs, windows, something behind the voice.",
+          to: "room"
+        }
+      ]
+    },
+
+    tone: {
+      id: "tone",
+      stamp: "02:14 · side A",
+      freq: "~41 Hz",
+      body: [
+        { t: "p", cls: "voice", c: "There is a frequency under everything. Not a message. A place. I found it by accident — a radio between stations, a kettle just before boil, the way a building sings after midnight." },
+        { t: "p", c: "The tone on the tape does not rise. It simply becomes more present, as if you were the one who moved closer." },
+        { t: "p", cls: "voice", c: "If you stay with it, do not force meaning. Meaning is a bright light. This prefers the edge of vision." },
+        { t: "p", cls: "aside", c: "Your own breath begins to match something that is not quite a rhythm." }
+      ],
+      choices: [
+        {
+          label: "Match your breath to the hum",
+          hint: "A soft alignment. Nothing demanded.",
+          to: "breath"
+        },
+        {
+          label: "Name it only as weather",
+          hint: "Refuse the myth; keep the comfort.",
+          to: "weather"
+        }
+      ]
+    },
+
+    room: {
+      id: "room",
+      stamp: "02:18 · field note",
+      freq: "ambient",
+      body: [
+        { t: "p", c: "Behind the voice: a radiator ticking itself cool. A window with loose weatherstripping. Someone walking a hallway that does not quite map to the building you know." },
+        { t: "p", cls: "voice", c: "I am recording from the second floor of a house that remembers more than it should. The wallpaper is the color of old tea. The light is kind. The doors do not slam. They wait." },
+        { t: "p", cls: "degrade", c: "[ a chair scrapes · not threat · only presence ]" },
+        { t: "p", cls: "voice", c: "If you are listening for horror, you will invent it. If you are listening for company, you may find a quieter kind." }
+      ],
+      choices: [
+        {
+          label: "Follow the hallway sound",
+          hint: "Stay curious without chasing.",
+          to: "hallway"
+        },
+        {
+          label: "Stay in the room with the radiator",
+          hint: "Warmth first. Mystery later.",
+          to: "radiator"
+        }
+      ]
+    },
+
+    breath: {
+      id: "breath",
+      stamp: "04:02 · alignment",
+      freq: "~41 Hz",
+      body: [
+        { t: "p", c: "In. The tone holds. Out. The tone holds. Nothing accelerates. Nothing rewards you with a twist." },
+        { t: "p", cls: "voice", c: "Good. You did not ask the frequency to explain itself. That is rarer than you think." },
+        { t: "p", c: "A second layer appears — not louder, only nearer. It sounds almost like distant traffic on a wet road, or the ocean heard through a shell you know is only plastic." },
+        { t: "p", cls: "voice", c: "I will leave you a choice that is not a trap. Both doors open to the same house." }
+      ],
+      choices: [
+        {
+          label: "Ask the tone to stay soft",
+          hint: "Invite without commanding.",
+          to: "end_settles"
+        },
+        {
+          label: "Ask what the house wants remembered",
+          hint: "A literary door, still gentle.",
+          to: "end_remembers"
+        }
+      ]
+    },
+
+    weather: {
+      id: "weather",
+      stamp: "04:08 · refusal",
+      freq: "unlabeled",
+      body: [
+        { t: "p", c: "You treat the hum the way you treat fog: present, temporary, not a plot." },
+        { t: "p", cls: "voice", c: "Yes. That works too. Some of us came here for answers. Some of us came here to stop being chased by answers." },
+        { t: "p", cls: "aside", c: "The tape’s grit softens. For a moment it sounds almost new — as if the archive itself has decided not to perform age for you." },
+        { t: "p", cls: "voice", c: "If you catalog this later, write: <em>weather</em>. Not omen. Not signal. Weather." }
+      ],
+      choices: [
+        {
+          label: "Catalog it and rest the reels",
+          hint: "Archive with care; leave light low.",
+          to: "end_catalogued"
+        },
+        {
+          label: "Leave the tape for the next listener",
+          hint: "Share the quiet without ceremony.",
+          to: "end_shared"
+        }
+      ]
+    },
+
+    hallway: {
+      id: "hallway",
+      stamp: "04:11 · threshold",
+      freq: "footfall soft",
+      body: [
+        { t: "p", c: "The hallway does not lengthen to frighten you. It is simply longer than the floorplan suggested." },
+        { t: "p", cls: "voice", c: "I walk it when the house is kind. There is a window at the end that shows a sky one hour earlier than the sky outside. I do not correct it. I sit under it and wait for the hours to meet." },
+        { t: "p", c: "On the tape, a soft laugh — human, tired, almost fond." },
+        { t: "p", cls: "voice", c: "You do not have to come further. Looking is already a form of company." }
+      ],
+      choices: [
+        {
+          label: "Sit under the wrong-hour sky",
+          hint: "Rest beside the anomaly.",
+          to: "end_settles"
+        },
+        {
+          label: "Turn back toward the radiator’s room",
+          hint: "Choose the known warmth.",
+          to: "radiator"
+        }
+      ]
+    },
+
+    radiator: {
+      id: "radiator",
+      stamp: "04:20 · domestic",
+      freq: "tick · tick",
+      body: [
+        { t: "p", c: "Metal contracts. Heat leaves in polite increments. This is the sound of a building being ordinary on purpose." },
+        { t: "p", cls: "voice", c: "I record the radiator when the dread gets clever. Clever dread hates plumbing. It hates the fact that comfort is also a system — pipes, pressure, care." },
+        { t: "p", cls: "aside", c: "You notice your shoulders have lowered without asking permission." },
+        { t: "p", cls: "voice", c: "There is still a quiet frequency under this. It does not need to win. It only needs a chair." }
+      ],
+      choices: [
+        {
+          label: "Let the tape end while the room stays warm",
+          hint: "A soft closing.",
+          to: "end_settles"
+        },
+        {
+          label: "Loop the domestic minute once more",
+          hint: "A gentle return, not a trap.",
+          to: "loop_domestic"
+        }
+      ]
+    },
+
+    loop_domestic: {
+      id: "loop_domestic",
+      stamp: "05:01 · soft loop",
+      freq: "tick · tick",
+      body: [
+        { t: "p", cls: "degrade", c: "[ the reels hesitate · then accept a small circle ]" },
+        { t: "p", c: "The same radiator. Almost. The ticks land half a breath later. The voice does not re-enter. Only the house remains, practicing being safe." },
+        { t: "p", cls: "aside", c: "You may leave the loop whenever you wish. It will not tighten." }
+      ],
+      choices: [
+        {
+          label: "Step out of the loop",
+          hint: "Close with warmth intact.",
+          to: "end_settles"
+        },
+        {
+          label: "Stay one more quiet minute",
+          hint: "Then the tape will rest itself.",
+          to: "end_loop"
+        }
+      ]
+    },
+
+    /* ---- Endings ---- */
+    end_settles: {
+      id: "end_settles",
+      ending: true,
+      seal: "The Frequency Settles",
+      stamp: "end · soft close",
+      freq: "resting",
+      body: [
+        { t: "p", cls: "voice", c: "I will not say goodbye as if we are finished. I will say: the room is still here when you need a lower light." },
+        { t: "p", c: "The tone thins until it is only the ordinary hum of a building at night — fridge, wires, distant traffic. Companionable. Unremarkable. Enough." },
+        { t: "p", cls: "aside", c: "The cassette clicks to a stop. Your hands do not shake. The quiet continues without needing an audience." }
+      ]
+    },
+
+    end_remembers: {
+      id: "end_remembers",
+      ending: true,
+      seal: "What the House Keeps",
+      stamp: "end · literary",
+      freq: "held",
+      body: [
+        { t: "p", cls: "voice", c: "It wants the ordinary things remembered: who left a cup by the sink, who fixed the latch, who turned the music down without being asked." },
+        { t: "p", c: "Not names for a ledger. Names for a kind of weather that once passed through these rooms and made them softer." },
+        { t: "p", cls: "voice", c: "If you carry anything from this tape, let it be permission to keep a small light on for no performance at all." },
+        { t: "p", cls: "aside", c: "The frequency does not resolve into a secret. It resolves into a chair you can still sit in." }
+      ]
+    },
+
+    end_catalogued: {
+      id: "end_catalogued",
+      ending: true,
+      seal: "Catalogued Quietly",
+      stamp: "end · archive",
+      freq: "filed",
+      body: [
+        { t: "p", c: "You write on a slip of cream paper, or in a notes app that does not demand tags:" },
+        { t: "p", c: "<em>TAPE-07 · Quiet Frequency · weather, not omen · safe to re-enter</em>" },
+        { t: "p", cls: "voice", c: "Thank you for not turning me into a puzzle. The archive survives better when it is allowed to be a mood." },
+        { t: "p", cls: "aside", c: "You return the cassette to its sleeve. The shelf accepts it without ceremony." }
+      ]
+    },
+
+    end_shared: {
+      id: "end_shared",
+      ending: true,
+      seal: "Left for the Next Listener",
+      stamp: "end · open hand",
+      freq: "shared",
+      body: [
+        { t: "p", c: "You do not keep the tape as a trophy. You leave it where someone tired might find it — a table, a shared drive, a quiet URL." },
+        { t: "p", cls: "voice", c: "If you are the next listener: nothing here will grab your wrist. Sit if you want. Leave if you need. The frequency will not take offense." },
+        { t: "p", cls: "aside", c: "Somewhere, a radiator ticks itself cool. Somewhere, a sky is one hour early. Both are fine." }
+      ]
+    },
+
+    end_loop: {
+      id: "end_loop",
+      ending: true,
+      seal: "The Loop Softens",
+      stamp: "end · gentle circle",
+      freq: "tick · rest",
+      body: [
+        { t: "p", c: "One more minute. The ticks grow farther apart, as if the house is falling asleep in public and trusts you not to stare." },
+        { t: "p", cls: "degrade", c: "[ tape end · soft leader · silence with grain ]" },
+        { t: "p", cls: "aside", c: "You may return to the beginning whenever you like. The path will not punish familiarity. Some frequencies are meant to be re-entered like a favorite room." }
+      ]
+    }
+  };
+
+  /* ---------- DOM ---------- */
+  var el = {
+    body: document.body,
+    panelGate: document.getElementById("panel-gate"),
+    panelStory: document.getElementById("panel-story"),
+    storyRoot: document.getElementById("story-root"),
+    btnBegin: document.getElementById("btn-begin"),
+    btnHiss: document.getElementById("btn-hiss"),
+    headerMute: document.getElementById("header-mute"),
+    barMute: document.getElementById("bar-mute"),
+    audioStatus: document.getElementById("audio-status"),
+    announce: document.getElementById("announce"),
+    exitLabel: document.getElementById("exit-label")
+  };
+
+  var state = {
+    node: "gate",
+    path: [],
+    audioOn: false,
+    muted: true
+  };
+
+  /* ---------- Optional soft hiss / drone (user-initiated) ---------- */
+  var audioCtx = null;
+  var masterGain = null;
+  var hissNodes = [];
+
+  function rampGain(g, value, seconds) {
+    if (!g || !audioCtx) return;
+    var now = audioCtx.currentTime;
+    var t = prefersReduced ? 0.05 : (seconds || 0.55);
+    g.gain.cancelScheduledValues(now);
+    g.gain.setValueAtTime(g.gain.value, now);
+    g.gain.linearRampToValueAtTime(value, now + t);
+  }
+
+  function ensureAudio() {
+    if (audioCtx) return true;
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return false;
+    audioCtx = new Ctx();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = 0;
+    masterGain.connect(audioCtx.destination);
+
+    /* Soft filtered noise bed */
+    var bufferSize = 2 * audioCtx.sampleRate;
+    var noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    var data = noiseBuffer.getChannelData(0);
+    for (var i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * 0.4;
+    }
+    var noise = audioCtx.createBufferSource();
+    noise.buffer = noiseBuffer;
+    noise.loop = true;
+    var noiseFilter = audioCtx.createBiquadFilter();
+    noiseFilter.type = "lowpass";
+    noiseFilter.frequency.value = 900;
+    noiseFilter.Q.value = 0.5;
+    var noiseGain = audioCtx.createGain();
+    noiseGain.gain.value = 0.04;
+    noise.connect(noiseFilter);
+    noiseFilter.connect(noiseGain);
+    noiseGain.connect(masterGain);
+    noise.start();
+
+    /* Very low drone */
+    var osc = audioCtx.createOscillator();
+    osc.type = "sine";
+    osc.frequency.value = 41.2;
+    var oscGain = audioCtx.createGain();
+    oscGain.gain.value = 0.012;
+    var osc2 = audioCtx.createOscillator();
+    osc2.type = "sine";
+    osc2.frequency.value = 82.4;
+    var osc2Gain = audioCtx.createGain();
+    osc2Gain.gain.value = 0.004;
+    osc.connect(oscGain);
+    osc2.connect(osc2Gain);
+    oscGain.connect(masterGain);
+    osc2Gain.connect(masterGain);
+    osc.start();
+    osc2.start();
+
+    hissNodes = [noise, osc, osc2, noiseFilter, noiseGain, oscGain, osc2Gain];
+    return true;
+  }
+
+  function applyAudioLevel() {
+    if (!masterGain) return;
+    var level = 0;
+    if (state.audioOn && !state.muted) {
+      level = 0.28;
+    }
+    rampGain(masterGain, level, 0.6);
+    document.body.classList.toggle("is-audio-live", state.audioOn);
+    document.body.classList.toggle("is-muted", state.muted);
+    updateAudioUI();
+  }
+
+  function updateAudioUI() {
+    var live = state.audioOn && !state.muted;
+    if (el.audioStatus) {
+      if (!state.audioOn) {
+        el.audioStatus.textContent = "Tape rests silent until invited.";
+      } else if (state.muted) {
+        el.audioStatus.textContent = "Hiss ready · room is muted.";
+      } else {
+        el.audioStatus.textContent = "Soft hiss · low drone · nothing sharp.";
+      }
+    }
+    if (el.btnHiss) {
+      el.btnHiss.setAttribute("aria-pressed", state.audioOn ? "true" : "false");
+      el.btnHiss.textContent = state.audioOn ? "Release hiss" : "Invite soft hiss";
+    }
+    var muteLabel = state.muted
+      ? "Tape sound is muted. Activate to unmute."
+      : "Tape sound is on. Activate to mute.";
+    [el.headerMute, el.barMute].forEach(function (btn) {
+      if (!btn) return;
+      btn.setAttribute("aria-pressed", state.muted ? "true" : "false");
+      btn.setAttribute("aria-label", muteLabel);
+    });
+  }
+
+  function toggleHiss() {
+    if (!state.audioOn) {
+      if (!ensureAudio()) {
+        if (el.audioStatus) el.audioStatus.textContent = "Audio unavailable in this browser.";
+        return;
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      state.audioOn = true;
+      state.muted = false;
+    } else {
+      state.audioOn = false;
+    }
+    applyAudioLevel();
+  }
+
+  function setMuted(m) {
+    state.muted = m;
+    if (!state.muted && state.audioOn && audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+    /* If unmuting without audio ever invited, stay silent until invite */
+    applyAudioLevel();
+  }
+
+  function toggleMute() {
+    setMuted(!state.muted);
+  }
+
+  /* ---------- Render ---------- */
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /* Allow only intentional italic tags from our content */
+  function formatLine(html) {
+    return html
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/&lt;em&gt;/g, "<em>")
+      .replace(/&lt;\/em&gt;/g, "</em>");
+  }
+
+  function renderNode(nodeId) {
+    var node = NODES[nodeId];
+    if (!node) return;
+
+    state.node = nodeId;
+    if (state.path[state.path.length - 1] !== nodeId) {
+      state.path.push(nodeId);
+    }
+
+    var isEnding = !!node.ending;
+    document.body.classList.toggle("is-ended", isEnding);
+    document.body.classList.add("is-inside");
+
+    if (el.exitLabel) {
+      el.exitLabel.textContent = isEnding ? "Sanctuary" : "Leave quietly";
+    }
+
+    var html = "";
+    html += '<div class="tape-meta">';
+    html += '<span class="tape-meta__id">TAPE-07 · Quiet Frequency</span>';
+    html += '<span class="tape-meta__stamp">' + escapeHtml(node.stamp || "") + "</span>";
+    if (node.freq) {
+      html += '<span class="tape-meta__freq">' + escapeHtml(node.freq) + "</span>";
+    }
+    html += "</div>";
+
+    if (isEnding && node.seal) {
+      html += '<div class="ending-seal">';
+      html += '<p class="ending-seal__label">Soft ending</p>';
+      html += '<p class="ending-seal__name">' + escapeHtml(node.seal) + "</p>";
+      html += "</div>";
+    }
+
+    html += '<div class="tape-prose">';
+    (node.body || []).forEach(function (line) {
+      var cls = line.cls ? ' class="' + line.cls + '"' : "";
+      html += "<" + (line.t || "p") + cls + ">" + formatLine(line.c) + "</" + (line.t || "p") + ">";
+    });
+    html += "</div>";
+
+    if (node.choices && node.choices.length) {
+      html += '<div class="choices" role="group" aria-label="Gentle choices">';
+      html += '<p class="choices__label">You might…</p>';
+      node.choices.forEach(function (ch, i) {
+        var mark = String.fromCharCode(65 + i);
+        html +=
+          '<button type="button" class="choice" data-to="' +
+          escapeHtml(ch.to) +
+          '">' +
+          '<span class="choice__mark" aria-hidden="true">' +
+          mark +
+          "</span>" +
+          '<span class="choice__text">' +
+          escapeHtml(ch.label) +
+          (ch.hint
+            ? '<span class="choice__hint">' + escapeHtml(ch.hint) + "</span>"
+            : "") +
+          "</span></button>";
+      });
+      html += "</div>";
+    } else if (isEnding) {
+      html += '<hr class="tape-break" />';
+      html += '<div class="ending-actions">';
+      html +=
+        '<button type="button" class="btn btn--primary" data-action="restart">Begin the tape again</button>';
+      html +=
+        '<a class="btn btn--ghost" href="soft-abyss-homepage.html">Return to sanctuary</a>';
+      html +=
+        '<a class="btn btn--subtle" href="soft-abyss-mixer.html">Open the mixer</a>';
+      html += "</div>";
+    } else {
+      html += '<div class="continue-row">';
+      html +=
+        '<button type="button" class="btn btn--primary" data-action="continue">Continue</button>';
+      html += "</div>";
+    }
+
+    el.storyRoot.innerHTML = html;
+
+    /* Focus management */
+    window.setTimeout(function () {
+      var focusTarget =
+        el.storyRoot.querySelector(".choice") ||
+        el.storyRoot.querySelector("[data-action]") ||
+        el.storyRoot.querySelector(".tape-prose");
+      if (focusTarget && focusTarget.focus) {
+        try {
+          focusTarget.focus({ preventScroll: true });
+        } catch (e) {
+          focusTarget.focus();
+        }
+      }
+      if (el.announce) {
+        el.announce.textContent = isEnding
+          ? "Ending: " + (node.seal || "soft close")
+          : "Tape continues.";
+      }
+    }, prefersReduced ? 0 : 80);
+
+    /* Bind choices */
+    el.storyRoot.querySelectorAll(".choice").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var to = btn.getAttribute("data-to");
+        if (to) goToNode(to);
+      });
+    });
+    el.storyRoot.querySelectorAll("[data-action]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var action = btn.getAttribute("data-action");
+        if (action === "restart") restartTape();
+      });
+    });
+
+    /* Hash for shareable feel */
+    try {
+      var hash = "#/" + nodeId;
+      if (window.location.hash !== hash) {
+        history.replaceState(null, "", hash);
+      }
+    } catch (e) { /* ignore */ }
+  }
+
+  function showPanel(which) {
+    var gate = el.panelGate;
+    var story = el.panelStory;
+
+    if (which === "gate") {
+      document.body.classList.remove("is-inside", "is-ended");
+      if (el.exitLabel) el.exitLabel.textContent = "Sanctuary";
+      story.classList.remove("is-active", "is-visible");
+      story.hidden = true;
+      gate.hidden = false;
+      gate.classList.add("is-active", "is-visible");
+      try {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      } catch (e) { /* ignore */ }
+    } else {
+      gate.classList.remove("is-active", "is-visible");
+      gate.hidden = true;
+      story.hidden = false;
+      story.classList.add("is-active", "is-visible");
+      document.body.classList.add("is-inside");
+    }
+  }
+
+  function goToNode(nodeId) {
+    if (!NODES[nodeId]) return;
+    showPanel("story");
+    renderNode(nodeId);
+    /* Scroll story to top gently */
+    if (prefersReduced) {
+      window.scrollTo(0, 0);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  function beginTape() {
+    state.path = [];
+    goToNode("intro");
+  }
+
+  function restartTape() {
+    /* Soft restart — release path, keep audio prefs */
+    state.path = [];
+    goToNode("intro");
+  }
+
+  /* ---------- Events ---------- */
+  if (el.btnBegin) {
+    el.btnBegin.addEventListener("click", beginTape);
+  }
+  if (el.btnHiss) {
+    el.btnHiss.addEventListener("click", toggleHiss);
+  }
+  if (el.headerMute) {
+    el.headerMute.addEventListener("click", toggleMute);
+  }
+  if (el.barMute) {
+    el.barMute.addEventListener("click", toggleMute);
+  }
+
+  /* Deep link / restore from hash */
+  function bootFromHash() {
+    var h = (window.location.hash || "").replace(/^#\/?/, "");
+    if (h && NODES[h]) {
+      goToNode(h);
+      return;
+    }
+    showPanel("gate");
+    updateAudioUI();
+  }
+
+  bootFromHash();
+  window.addEventListener("hashchange", function () {
+    var h = (window.location.hash || "").replace(/^#\/?/, "");
+    if (h && NODES[h]) goToNode(h);
+    else if (!h) showPanel("gate");
+  });
+
+  /* Cleanup audio on leave (best effort) */
+  window.addEventListener("pagehide", function () {
+    if (audioCtx && audioCtx.state !== "closed") {
+      try {
+        if (masterGain) rampGain(masterGain, 0, 0.1);
+      } catch (e) { /* ignore */ }
+    }
+  });
+})();
+  </script>
+</body>
+</html>
